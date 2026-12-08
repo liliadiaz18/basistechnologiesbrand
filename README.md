@@ -13,6 +13,8 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | **Web and marketing type** | Inter: Semibold headlines and labels, Regular body |
 | **Editable files (Word, PowerPoint)** | Franklin Gothic: Medium headlines and labels, Book body |
 | **Logo** | White on dark, black on light. Min width 0.78 in. Clear space 0.075 in. |
+| **Look** | Light mode with gradient accents. Boxes have 10pt rounded corners. No hexagon bullets. |
+| **Imagery** | A faded corner on white, not a full-bleed photo. Ready-made files in `imagery/backgrounds/`. |
 | **Voice** | Employee Brand for HR, culture, recruiting. Business Brand for everything else. |
 
 ## What's in this repo
@@ -23,7 +25,7 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | [`tokens/`](tokens) | Colors, tints, gradients, and fonts as `tokens.json` and `tokens.css` for code |
 | [`logos/`](logos) | Wordmark and B-Hex in black and white SVG. Originals in `logos/source/`. |
 | [`fonts/`](fonts) | Inter Regular and SemiBold |
-| [`imagery/`](imagery) | Inspiration imagery and the color roles and gradients sheet |
+| [`imagery/`](imagery) | Inspiration imagery, the color roles and gradients sheet, and ready-made faded backgrounds in `imagery/backgrounds/` |
 | [`skills/`](skills) | Claude skills that apply these guidelines |
 | [`archive/`](archive) | The original guideline PDFs |
 
@@ -36,7 +38,8 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 5. [Typography](guidelines/typography.md)
 6. [Logo and B-Hex](guidelines/logo.md)
 7. [Imagery](guidelines/imagery.md)
-8. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
+8. [Design Direction (December 2026)](guidelines/design-direction.md): light mode, color balance, 10pt corners, faded imagery backgrounds
+9. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
 
 ## Using the Claude skills
 

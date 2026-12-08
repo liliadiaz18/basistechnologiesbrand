@@ -14,10 +14,12 @@ Source: the four inspiration images in [`imagery/`](../imagery). The direction b
 - Abstract, 3D-rendered glass and light. Translucent, refractive surfaces rather than flat vector art.
 - Blue-dominant, with warm coral, pink, or orange as contrast. Cyan shows up as a glow.
 - Soft-focus background with a crisp glass subject in front.
-- Hexagons are a recurring motif.
+- Hexagons are a recurring motif inside the images. They are never used as bullets or list markers.
 - No people, no stock-style scenes, no text inside the image.
 
 ## Using the images
+
+- As a background, use the faded-corner treatment in [Design Direction](design-direction.md#5-imagery-as-a-faded-background). Ready-made files are in [`backgrounds/`](../imagery/backgrounds).
 
 - Colors inside these images (cyan, pink, coral, orange) are fine there. Do not pull them into text, UI, charts, or shape fills. Stay with the palette in [color.md](color.md).
 - Put type and logos over calm areas. See [logo.md](logo.md) for choosing white or black.

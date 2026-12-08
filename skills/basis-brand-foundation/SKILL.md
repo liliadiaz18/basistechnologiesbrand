@@ -24,8 +24,18 @@ This skill is the source of truth for the 2026 Basis Brand Guidelines. Everythin
 - **B-Hex:** Sparingly, as an alternate to the full logo. Black on light, white on dark. Never recolored, never modified, never next to the full Basis logo.
 - **Roles:** Blue for text accents and CTAs. Violet and Red as highlights and object accents. Grey for alternate backgrounds. Dark Anchor for nav and footer. Light Blue selectively.
 - **Gradients:** Only three, all shape fills: Blue to Violet, Red to Violet, Red to Violet to Black, using the exact palette stops. Never on text.
-- **Imagery:** Abstract 3D glass and light, blue-dominant with coral or pink contrast, hexagon motif welcome. Four reference images are in `assets/imagery/`. Confirm rights before external use.
+- **Imagery:** Abstract 3D glass and light, blue-dominant with coral or pink contrast. Hexagons may appear inside the imagery, but never as bullets or list markers. Four reference images are in `assets/imagery/`. Confirm rights before external use.
 - **Voice:** Two voices. Employee Brand for HR, culture, and recruiting. Business Brand for everything about the product, customers, news, and PR.
+
+## Design team direction (December 2026)
+
+The Basis brand design team set these rules after the guidelines were published. They apply to all materials (slides, docs, web pages, emails, social, print, and HTML or React artifacts) and override any older habit or example that conflicts with them.
+
+1. **Light mode.** Backgrounds are white `#FFFFFF`, with Grey `#F0F0F0` as the alternate. Do not use Black `#000514`, Dark Anchor `#292521`, or any other dark color as a page, slide, or section background. Black stays in use for headline text, and Dark Anchor for body text.
+2. **Balance the white with color.** Every page or slide should carry visible brand color, not only black text on white. Use the approved gradients as shape fills (a panel, a callout, a card, a hero block) and Basis Blue for text accents, so the gradients and color balance the white. Text on a gradient is white, and the logo over a gradient is the white version.
+3. **No hexagon bullets.** Never use hexagons as bullets, list markers, or step markers. Use standard round bullets (Basis Blue is fine), numbers such as 01, 02, 03 in Basis Blue, or plain uppercase labels. The B-Hex logo rules are unchanged.
+4. **Rounded boxes, used sparingly.** Every box has 10pt rounded corners: filled shapes, panels, cards, callouts, buttons, and image frames (10pt is about 0.139 inch, 3.5 mm, or 13 px at 96 ppi, and `border-radius: 10pt` in CSS). Panels that bleed off the edge of the page or slide are backgrounds, not boxes, and keep square edges. In PowerPoint the corner radius scales with the shape's size, so set it after the shape has its final size and check it again after resizing. Keep boxes to a minimum: never stack boxes on boxes or put a whole layout on cards.
+5. **Imagery as a faded background.** Use imagery only as one image fading in from a single corner of a white page: `soft-gradient-blur` or `glass-ribbons`, 45 percent opacity at the corner, smoothly faded to pure white by 42 percent of the width, bottom-left by default (pick the corner with the least text). Make it with `scripts/faded_background.py` (below). Do not put full-strength imagery behind a whole page, or text directly on unfaded imagery.
 
 ## Logo assets and the logo script
 
@@ -51,6 +61,17 @@ python scripts/logo.py --logo bhex-solid --on dark --out bhex-white.png --width-
 - `--width-in` sets the PNG width in inches (at `--dpi`, default 300) and warns if the wordmark is under the 0.78 inch minimum.
 - `--clear-space` adds the 0.075 inch minimum clear space around the logo as transparent padding.
 
+## Faded imagery backgrounds
+
+```bash
+python scripts/faded_background.py assets/imagery/soft-gradient-blur.jpg --out bg.jpg                  # 16:9, bottom-left, standard settings
+python scripts/faded_background.py assets/imagery/glass-ribbons.jpg --corner top-right --out bg.jpg
+python scripts/faded_background.py assets/imagery/glass-ribbons.jpg --size 2550 3300 --out letter.jpg  # US Letter at 300 ppi
+python scripts/faded_background.py bg-source.jpg --out bg.jpg --check-text 0.05 0.92 0.05 0.04         # contrast for small text in that box
+```
+
+Defaults are the standard (45 percent at the corner, fade by 42 percent of the width). Change them only if the user asks. Ready-made 16:9 files built from the full-size originals are in the brand repo's `imagery/backgrounds/`. Use those when you have them. In PowerPoint, set the result as the layout background so it cannot drift. On the web, use it as the page `background-image` on white.
+
 If the background is a mid-tone, a gradient, or a photo, do not guess. Run the contrast check on the area under the logo:
 
 ```bash
@@ -66,7 +87,7 @@ Do not invent rules for these. Use sensible defaults, say that the guideline is 
 
 - Gradient angles and stop positions beyond the three supplied recipes
 - Photography of people, illustration style, and the usage rights of the imagery
-- Button size, radius, and shadow values
+- Button size and shadow values (the corner radius is 10pt, see Design team direction)
 - Grid, layout, margins, and type sizes
 - Color proportions and approved color pairings
 - Contrast and accessibility thresholds

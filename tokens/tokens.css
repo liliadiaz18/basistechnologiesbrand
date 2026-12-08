@@ -22,6 +22,7 @@
   --gradient-blue-violet: linear-gradient(90deg, #0158FF, #C700FF);
   --gradient-red-violet: linear-gradient(90deg, #E8341B, #C700FF);
   --gradient-red-violet-black: linear-gradient(90deg, #E8341B, #C700FF, #000514);
+  --radius-box: 10pt;
   --font-web: "Inter", sans-serif;
   --font-editable: "Franklin Gothic Book", "Franklin Gothic Medium", sans-serif;
 }

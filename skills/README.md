@@ -27,4 +27,4 @@ cd skills && zip -r ../basis-brand-foundation.skill basis-brand-foundation
 
 ## Editing
 
-The rules in `basis-brand-foundation/references/` should match `guidelines/`. When a guideline changes, update both in the same pull request. The skills bundle their own copies of fonts, logos, and compressed imagery so each skill works on its own.
+The rules in `basis-brand-foundation/references/` should match `guidelines/`. When a guideline changes, update both in the same pull request. The skills bundle their own copies of fonts, logos, and compressed imagery so each skill works on its own. The rules in `guidelines/design-direction.md` are mirrored in all three design skills (`basis-brand-foundation`, `basis-deck`, `basis-brand-review`), so update them together.

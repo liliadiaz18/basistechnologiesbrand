@@ -1,5 +1,16 @@
 # Changelog
 
+## v2026.2 (unreleased)
+
+- Added [Design Direction (December 2026)](guidelines/design-direction.md): light mode with no dark backgrounds, brand color and gradients to balance the white, no hexagon bullets, 10pt rounded corners on every box, and boxes used sparingly.
+- Made the faded imagery background the standard: one image (`soft-gradient-blur` or `glass-ribbons`) fading in from a single corner of a white page, at 45 percent opacity at the corner and faded to white by 42 percent of the width.
+- Added `imagery/backgrounds/`, eight ready-made 16:9 faded backgrounds (both images, all four corners) built from the full-size originals.
+- Added `scripts/faded_background.py` to `basis-brand-foundation` for other sizes and corners, with a contrast check for small text.
+- Added the `--radius-box` token (10pt) and the background and faded-imagery settings to `tokens/`.
+- Updated `color.md` (10pt button corners, light backgrounds), `imagery.md`, the README, and the open questions.
+- Updated `basis-brand-foundation`, `basis-deck`, and `basis-brand-review` with the new rules. `basis-deck` now builds light-mode decks with gradient panels and faded imagery, and no longer has a dark and light slide mix.
+- Removed the unused `skills/basis-deck/assets/` folder (old dark backgrounds and logo PNGs). The skill already used the foundation skill's assets.
+
 ## v2026.1 (December 2026)
 
 - Restructured the repo into `guidelines/`, `tokens/`, `logos/`, `fonts/`, `imagery/`, `skills/`, and `archive/`.

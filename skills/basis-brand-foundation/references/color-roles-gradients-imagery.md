@@ -23,7 +23,7 @@ Practical reading:
 - Violet and Red are highlights and decorative objects. Use them for emphasis shapes, not for body text.
 - Light Blue is for selective accent surfaces, not a default background. Use Grey for an alternate page background.
 - Dark Anchor anchors navigation and footers.
-- The sheet gives no role for Black beyond its name. Use it for text and deep backgrounds, and treat that as a sensible default.
+- The sheet gives no role for Black beyond its name. Use it for headline text. Per the design team's December 2026 direction (light mode), never use Black or any dark color as a background; see `SKILL.md`.
 
 ## Gradients
 
@@ -57,7 +57,7 @@ Rules and guidance:
 The sheet shows two "Contact Us" buttons:
 - **Dark button:** dark fill, white text.
 - **Blue button:** Basis Blue `#0158FF` fill, white text.
-- Both have small rounded corners, a soft shadow, and sentence-case Inter Regular text. **(sizes and radius are not specified)**
+- Both have 10pt rounded corners (design team direction, December 2026), a soft shadow, and sentence-case Inter Regular text. **(size and shadow are not specified)**
 
 Discrepancy to be aware of: the sheet says Dark Anchor `#292521` is used for CTA buttons, but the dark button in the mock measures about `#0A0E11`, which is closer to the logo's charcoal fill. Default to the written palette (`#292521`) and mention the discrepancy if someone asks. Ask the brand design team which is intended before codifying it.
 
@@ -97,13 +97,14 @@ Shared direction **(inferred, not an official rule)**:
 - Abstract, 3D-rendered glass and light. Translucent, refractive surfaces rather than flat vector art.
 - Blue-dominant, with warm coral, pink, or orange as the contrast. Cyan appears as a glow.
 - Soft focus and gradient blur in the background, a crisp glass subject in front.
-- Hexagons are a recurring motif and echo the B-Hex.
+- Hexagons are a recurring motif inside the imagery and echo the B-Hex. They are never used as bullets or list markers (design team direction, December 2026).
 - No people, no stock-style scenes, and no text inside the imagery.
 
 Notes on color:
 - The imagery contains colors outside the palette (cyan, pink, coral, orange). That is acceptable inside these images. Do not pull those colors into UI, text, charts, or shape fills. Stay with the palette hex codes.
 
 How to use:
+- As a background, use the faded-corner treatment in `SKILL.md` (design team direction, December 2026), made with `scripts/faded_background.py`. Full-bleed imagery behind a whole page is no longer the default.
 - These were supplied as inspiration imagery. Treat them first as the visual direction to match, and use them as backgrounds, hero images, or slide and cover art for internal and draft work.
 - Their usage rights and approval for external or published use are not stated. Before anything goes outside the company, tell the person to confirm with the brand design team that the images are cleared.
 - Place type and logo over calm areas. Do not crop, recolor, stretch, or overlay another gradient on them without a reason.

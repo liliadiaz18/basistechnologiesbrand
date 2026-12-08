@@ -49,6 +49,15 @@ The audit script cannot read flattened images or PDFs, and it cannot judge logo 
 - Not modified or skewed, no added effects.
 - Not placed close to the full Basis logo.
 
+**Design team direction (December 2026)**
+These are rules, not judgment calls. A miss goes under Fix first. Source: `guidelines/design-direction.md` in the brand repo.
+- Light mode: white or Grey `#F0F0F0` backgrounds only. Any Black, Dark Anchor, or other dark page, slide, or section background is a fix.
+- Enough color: the white is balanced by approved gradient panels or boxes and Basis Blue accents. A page or slide that is only black text on white is a fix.
+- No hexagons used as bullets, list markers, or step markers.
+- Every box (filled shape, panel, card, callout, button, image frame) has 10pt rounded corners. Panels that bleed off the page edge are backgrounds and may stay square. In a PPTX source file, a box should be a `roundRect` shape or a rounded image. Check the radius by eye, because the audit script does not measure it.
+- Boxes used sparingly: boxes stacked on boxes, or a whole layout built on cards, is a fix.
+- Imagery as a background is one faded corner on white (`soft-gradient-blur` or `glass-ribbons`, about 45 percent at the corner, fading to white). Full-strength imagery behind a whole page, or text set directly on unfaded imagery, is a fix.
+
 **Color**
 - Only palette colors: Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`, Light Blue `#E6EEFF`, Grey `#F0F0F0`, Dark Anchor `#292521`, Black `#000514`, plus 80, 60, 40, and 20 percent tints of the main colors.
 - Check hex values with the audit script when you have a source file. A color that is far from every palette color is a fix. A color within a hair of a palette color (for example `#0057FF`) is a tidy-up to the exact hex. `#0000FF` is a different blue and a fix.
@@ -66,11 +75,11 @@ The audit script cannot read flattened images or PDFs, and it cannot judge logo 
 - Logo over a gradient follows its darkness: white on the blue, violet, red, and dark gradients.
 
 **Buttons**
-- Blue button (`#0158FF`) or dark button with white text. Small rounded corners and a soft shadow. Inter Regular, sentence case.
-- Size, radius, and shadow values are not specified. Do not fail them.
+- Blue button (`#0158FF`) or dark button with white text. 10pt rounded corners and a soft shadow. Inter Regular, sentence case.
+- Size and shadow values are not specified. Do not fail them.
 
 **Imagery**
-- Fits the visual direction: abstract 3D glass and light, blue-dominant with warm coral or pink contrast, hexagon motif welcome.
+- Fits the visual direction: abstract 3D glass and light, blue-dominant with warm coral or pink contrast. Hexagons are welcome inside imagery, never as bullets or markers.
 - Logo sits over a calm area and is readable. Run the contrast check on that area. Do not judge by how the image looks overall, because these images mix dark blue blobs with light areas.
 - Correct white or black version for the area beneath it.
 - No stretched, recolored, or heavily filtered versions of the reference images.

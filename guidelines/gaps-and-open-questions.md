@@ -20,7 +20,7 @@ The 2026 guidelines are silent on these. Do not invent rules. Ask the brand team
 - Which dark is the official CTA button color: `#292521` (written) or about `#0A0E11` (in the button mock)?
 - Are the three gradients limited to shape fills, and are there angle or stop-position rules?
 - Is the glass and light imagery cleared for external use, or inspiration only?
-- Are there approved overlays or scrims for text over imagery?
+- Are there approved overlays or scrims for text over imagery? (The faded-corner background in [Design Direction](design-direction.md) keeps text off imagery. This question only matters for text directly on an image.)
 - Are higher-resolution versions of `glass-hexagon-grid` and `glass-sphere` available?
 
 Answer a question by opening a pull request that updates the relevant guideline file and removes it from this list.
