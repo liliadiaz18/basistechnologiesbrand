@@ -1,5 +1,5 @@
 ---
-name: basis-deck
+name: "basis-deck"
 description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, hexagon motif). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
 ---
 
