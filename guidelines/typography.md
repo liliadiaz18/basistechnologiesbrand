@@ -26,7 +26,7 @@ body       { font-family: "Inter", sans-serif; font-weight: 400; }
 
 - Not included in this repo. It is a licensed font that ships with Microsoft Office.
 - Use Franklin Gothic Medium for headlines and labels and Franklin Gothic Book for body copy.
-- If it is not installed, do not quietly swap in another font. Ask the brand team.
+- If it is not installed, do not quietly swap in another font. Ask Lilia (Brand Design).
 
 ## Samples from the guidelines
 

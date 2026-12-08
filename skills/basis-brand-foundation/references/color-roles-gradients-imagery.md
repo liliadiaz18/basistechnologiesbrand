@@ -59,7 +59,7 @@ The sheet shows two "Contact Us" buttons:
 - **Blue button:** Basis Blue `#0158FF` fill, white text.
 - Both have 10pt rounded corners (design team direction, December 2026), a soft shadow, and sentence-case Inter Regular text. **(size and shadow are not specified)**
 
-Discrepancy to be aware of: the sheet says Dark Anchor `#292521` is used for CTA buttons, but the dark button in the mock measures about `#0A0E11`, which is closer to the logo's charcoal fill. Default to the written palette (`#292521`) and mention the discrepancy if someone asks. Ask the brand design team which is intended before codifying it.
+Discrepancy to be aware of: the sheet says Dark Anchor `#292521` is used for CTA buttons, but the dark button in the mock measures about `#0A0E11`, which is closer to the logo's charcoal fill. Default to the written palette (`#292521`) and mention the discrepancy if someone asks. Ask Lilia (Brand Design) which is intended before codifying it.
 
 ## Logo over gradients and imagery
 
@@ -106,12 +106,12 @@ Notes on color:
 How to use:
 - As a background, use the faded-corner treatment in `SKILL.md` (design team direction, December 2026), made with `scripts/faded_background.py`. Full-bleed imagery behind a whole page is no longer the default.
 - These were supplied as inspiration imagery. Treat them first as the visual direction to match, and use them as backgrounds, hero images, or slide and cover art for internal and draft work.
-- Their usage rights and approval for external or published use are not stated. Before anything goes outside the company, tell the person to confirm with the brand design team that the images are cleared.
+- Their usage rights and approval for external or published use are not stated. Before anything goes outside the company, tell the person to confirm with Lilia (Brand Design) that the images are cleared.
 - Place type and logo over calm areas. Do not crop, recolor, stretch, or overlay another gradient on them without a reason.
-- Do not generate or source other imagery and present it as official. If someone needs more, point them to the brand design team.
+- Do not generate or source other imagery and present it as official. If someone needs more, point them to Lilia (Brand Design).
 - Files are compressed for the skill. For print or full-size use, point people to the originals in the brand repo's `imagery/` folder.
 
-## Open questions for the brand design team
+## Open questions for Lilia (Brand Design)
 
 - Which dark is the official CTA button color, `#292521` or about `#0A0E11`?
 - Are the three gradients limited to shape fills, and are there angle or stop-position rules?

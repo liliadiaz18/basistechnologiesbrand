@@ -66,7 +66,7 @@ Imagery is a faded corner on the white background, never a full-bleed photo and 
 - Prefer the ready-made 16:9 files in the brand repo's `imagery/backgrounds/` (named `<image>-<corner>-16x9.jpg`). Otherwise run the foundation skill's `scripts/faded_background.py <image> --corner bottom-left --out bg.jpg` at its default settings (45 percent at the corner, faded to white by 42 percent of the width).
 - Pick the corner with the least text, bottom-left by default. A gradient panel on one side can cover the opposite side of the image, which is fine.
 - Set the faded image as the layout background (`background: { path }` in `defineSlideMaster`) so it cannot drift. Use one image per layout, and vary the image or corner between layouts for variety.
-- Keep the headline, logo, and key numbers off the strongest part of the fade. A 10pt page number may sit in the corner if `--check-text` passes. Usage rights for external publication are not stated, so tell the user to confirm clearance before a deck leaves the company. Hexagons may appear inside the imagery, but never as bullets, markers, or decorative shapes on the slide.
+- Keep the headline, logo, and key numbers off the strongest part of the fade. A 10pt page number may sit in the corner if `--check-text` passes. Usage rights for external publication are not stated, so tell the user to confirm clearance with Lilia (Brand Design) before a deck leaves the company. Hexagons may appear inside the imagery, but never as bullets, markers, or decorative shapes on the slide.
 
 ## Signature patterns
 

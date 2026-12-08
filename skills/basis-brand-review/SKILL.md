@@ -84,7 +84,7 @@ These are rules, not judgment calls. A miss goes under Fix first. Source: `guide
 - Correct white or black version for the area beneath it.
 - No stretched, recolored, or heavily filtered versions of the reference images.
 - Not a stock-style scene or off-direction image. Mark this a judgment call, because the imagery direction is inferred from reference images, not a written rule.
-- If the work is going outside the company, note that the usage rights for the reference images have not been confirmed.
+- If the work is going outside the company, note that the usage rights for the reference images have not been confirmed, and that Lilia (Brand Design) can clear them.
 
 **Typography**
 - Website, marketing, and social collateral: Inter. Semibold for headlines and labels, Regular for body, labels in uppercase.
@@ -109,7 +109,7 @@ Then:
 
 **Passing**: one line listing what checked out.
 
-**Not covered by the guidelines**: only if relevant. Note where you made a judgment call because the guidelines are silent (gradient angles, layout, photography of people, type sizes, color pairings, contrast, icons, charts, button dimensions, co-branding, taglines). Suggest confirming those with the brand design team.
+**Not covered by the guidelines**: only if relevant. Note where you made a judgment call because the guidelines are silent (gradient angles, layout, photography of people, type sizes, color pairings, contrast, icons, charts, button dimensions, co-branding, taglines). Suggest confirming those with Lilia (Brand Design).
 
 ## Rules for the reviewer
 

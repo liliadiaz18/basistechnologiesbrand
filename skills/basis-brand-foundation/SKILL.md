@@ -83,7 +83,7 @@ It reports whether the black logo, the white logo, or neither is readable there,
 
 ## What the guidelines do not cover
 
-Do not invent rules for these. Use sensible defaults, say that the guideline is silent, and suggest the user check with the brand design team:
+Do not invent rules for these. Use sensible defaults, say that the guideline is silent, and suggest the user check with Lilia (Brand Design):
 
 - Gradient angles and stop positions beyond the three supplied recipes
 - Photography of people, illustration style, and the usage rights of the imagery
@@ -96,3 +96,5 @@ Do not invent rules for these. Use sensible defaults, say that the guideline is 
 - Taglines and legal copy rules for the registered mark
 
 The full logo library lives on the company Intranet in the Branding & Design section. This skill only has the three files above.
+
+Brand questions, asset requests, and exceptions go straight to Lilia (Brand Design), not Design Office Hours or GitHub issues. When you point someone to a person, name Lilia.
