@@ -2,7 +2,7 @@
 
 The single source of truth for the Basis brand: rules, assets, design tokens, and the Claude skills that apply them.
 
-**Questions?** Ask Lilia (Brand Design) or bring it to monthly Design Office Hours. You can also [open an issue](../../issues/new/choose).
+**Questions, asset requests, or exceptions?** Ask Lilia (Brand Design).
 
 ## Quick reference
 
