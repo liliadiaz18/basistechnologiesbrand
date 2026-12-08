@@ -1,0 +1,27 @@
+/* Basis Technologies 2026 brand tokens. Generated from tokens/tokens.json. */
+:root {
+  --basis-blue: #0158FF;
+  --basis-blue-80: #3479FF;
+  --basis-blue-60: #679BFF;
+  --basis-blue-40: #99BCFF;
+  --basis-blue-20: #CCDEFF;
+  --ultra-violet: #C700FF;
+  --ultra-violet-80: #D233FF;
+  --ultra-violet-60: #DD66FF;
+  --ultra-violet-40: #E999FF;
+  --ultra-violet-20: #F4CCFF;
+  --crimson-red: #E8341B;
+  --crimson-red-80: #ED5D49;
+  --crimson-red-60: #F18576;
+  --crimson-red-40: #F6AEA4;
+  --crimson-red-20: #FAD6D1;
+  --light-blue: #E6EEFF;
+  --grey: #F0F0F0;
+  --dark-anchor: #292521;
+  --black: #000514;
+  --gradient-blue-violet: linear-gradient(90deg, #0158FF, #C700FF);
+  --gradient-red-violet: linear-gradient(90deg, #E8341B, #C700FF);
+  --gradient-red-violet-black: linear-gradient(90deg, #E8341B, #C700FF, #000514);
+  --font-web: "Inter", sans-serif;
+  --font-editable: "Franklin Gothic Book", "Franklin Gothic Medium", sans-serif;
+}
