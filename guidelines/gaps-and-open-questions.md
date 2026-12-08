@@ -2,7 +2,7 @@
 
 ## What the guidelines do not cover
 
-The 2026 guidelines are silent on these. Do not invent rules. Ask the brand team.
+The 2026 guidelines are silent on these. Do not invent rules. Ask Lilia (Brand Design).
 
 - Type sizes, line heights, and letter spacing
 - Layout and grid

@@ -8,6 +8,7 @@
 - Added `scripts/faded_background.py` to `basis-brand-foundation` for other sizes and corners, with a contrast check for small text.
 - Added the `--radius-box` token (10pt) and the background and faded-imagery settings to `tokens/`.
 - Updated `color.md` (10pt button corners, light backgrounds), `imagery.md`, the README, and the open questions.
+- Brand questions, asset requests, and exceptions now go straight to Lilia (Brand Design), not Design Office Hours or GitHub issues.
 - Updated `basis-brand-foundation`, `basis-deck`, and `basis-brand-review` with the new rules. `basis-deck` now builds light-mode decks with gradient panels and faded imagery, and no longer has a dark and light slide mix.
 - Removed the unused `skills/basis-deck/assets/` folder (old dark backgrounds and logo PNGs). The skill already used the foundation skill's assets.
 
