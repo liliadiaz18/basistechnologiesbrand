@@ -138,4 +138,4 @@ These are condensed summaries for quick use. For exact wording in published mate
 
 ## Gaps
 
-The guidelines are silent on gradient angles and positions, photography of people, layout and grid, type sizes, color proportions and pairings, contrast, icons, charts, co-branding, taglines, and legal use of the registered mark. Do not invent rules. State the gap and recommend confirming with the brand design team.
+The guidelines are silent on gradient angles and positions, photography of people, layout and grid, type sizes, color proportions and pairings, contrast, icons, charts, co-branding, taglines, and legal use of the registered mark. Do not invent rules. State the gap and recommend confirming with Lilia (Brand Design).

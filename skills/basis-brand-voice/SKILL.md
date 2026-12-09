@@ -67,6 +67,6 @@ Give the copy first. Then add one short line stating which voice you used and wh
 
 ## Limits
 
-The guidelines define voice traits and examples only. They do not set rules on taglines, legal language, product naming, or style details such as punctuation. When a request needs those, write a sensible draft, say that the guidelines are silent on that point, and suggest checking with the brand design team. Never invent product features, customer names, statistics, or quotes.
+The guidelines define voice traits and examples only. They do not set rules on taglines, legal language, product naming, or style details such as punctuation. When a request needs those, write a sensible draft, say that the guidelines are silent on that point, and suggest checking with Lilia (Brand Design). Never invent product features, customer names, statistics, or quotes.
 
 For visual brand rules, use the `basis-brand-foundation` skill. To check finished copy and design, use `basis-brand-review`.

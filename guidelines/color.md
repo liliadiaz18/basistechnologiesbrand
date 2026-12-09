@@ -37,6 +37,7 @@ The tint hex values are calculated, not printed on the color sheet.
 - Ultra Violet and Crimson Red are highlights and decorative shapes. Do not use them for body text.
 - Light Blue is a selective accent surface, not a default background. Use Grey for an alternate page background.
 - Dark Anchor anchors navigation and footers.
+- Backgrounds are light: white, or Grey as the alternate. Black and Dark Anchor are never backgrounds. See [Design Direction](design-direction.md).
 
 ## Gradients
 
@@ -54,6 +55,6 @@ There are three gradients. All are labeled "Shape Fill" on the color sheet. Use 
 
 ## Buttons
 
-The color sheet shows two "Contact Us" buttons: a dark button with white text and a Basis Blue button with white text. Both have small rounded corners, a soft shadow, and sentence-case Inter Regular text. Sizes and corner radius are not specified.
+The color sheet shows two "Contact Us" buttons: a dark button with white text and a Basis Blue button with white text. Both have 10pt rounded corners (see [Design Direction](design-direction.md)), a soft shadow, and sentence-case Inter Regular text. Size and shadow are not specified.
 
 Open question: the sheet names Dark Anchor `#292521` for CTA buttons, but the dark button in the mock is closer to `#0A0E11`. Use `#292521` until this is confirmed.

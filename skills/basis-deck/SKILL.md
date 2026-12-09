@@ -1,6 +1,6 @@
 ---
 name: "basis-deck"
-description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, hexagon motif). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
+description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, light mode with gradient accents, 10pt rounded boxes, faded imagery backgrounds). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
 ---
 
 # Basis-Branded PowerPoint Decks
@@ -17,13 +17,13 @@ This skill bundles no assets. Use the foundation skill's logos, imagery, and scr
 | Ultra Violet | `C700FF` | Highlight and object accent. Shapes only, never body text |
 | Crimson Red | `E8341B` | Highlight and object accent. Shapes only, never body text |
 | Light Blue | `E6EEFF` | Selective accent surface |
-| Grey | `F0F0F0` | Alternate background, body text on dark slides |
-| Dark Anchor | `292521` | Body text on light slides, footers |
-| Black | `000514` | Dark slide background, headlines on light slides |
+| Grey | `F0F0F0` | Alternate background |
+| Dark Anchor | `292521` | Body text, footers. Never a background |
+| Black | `000514` | Headlines. Never a background |
 
-Tints of the three main colors are allowed at 80, 60, 40, and 20 percent (mix with white). Basis Blue at 60 percent (`679BFF`) is the practical choice for small labels on dark slides, because full Basis Blue is low contrast on Black at small sizes. The guidelines set no contrast threshold, so state that this is a practical check, not a brand rule.
+Tints of the three main colors are allowed at 80, 60, 40, and 20 percent (mix with white). Text and labels on a gradient panel are white.
 
-Gradients: only Blue to Violet, Red to Violet, and Red to Violet to Black, with the exact stops from the foundation skill. Shape fills only, never on text. pptxgenjs has no gradient fills, so place a gradient image or build the shape from a gradient PNG.
+Gradients: only Blue to Violet, Red to Violet, and Red to Violet to Black, with the exact stops from the foundation skill. Shape fills only, never on text. pptxgenjs has no gradient fills, so render the gradient as a PNG at the panel's exact size and place it as an image. For a gradient box, give the PNG 10pt rounded corners with a transparent mask (PIL `rounded_rectangle`, radius = 10/72 x dpi, drawn at 4x and downsampled for smooth edges). A panel that bleeds off the slide edge keeps square corners.
 
 Charts: the guidelines are silent on charts. Default to Basis Blue as the primary series color, stay inside the palette and its tints, and say that this is a default.
 
@@ -35,15 +35,24 @@ Franklin Gothic ships with Microsoft Office but is not installed in the sandbox,
 
 The guidelines give no type sizes. Working defaults: titles 36pt, body 16 to 20pt, labels 14pt with `charSpacing` 3, captions and sources 10 to 11pt, hero numbers 60 to 66pt. Say these are defaults.
 
+## Design team direction (December 2026)
+
+These rules come from the Basis brand design team (see `guidelines/design-direction.md` in the brand repo) and override anything older in this skill or in existing decks:
+
+- **Light mode.** Every slide has a white background (Grey `F0F0F0` as an alternate). Never use Black `000514`, Dark Anchor, or any dark color as a slide background.
+- **Balance the white with color.** Every slide carries visible brand color: at least one gradient panel or box, plus Basis Blue text accents. Do not ship a slide that is only black text on white.
+- **No hexagon bullets.** Never use hexagons as bullets, list markers, or step markers. Use native round bullets (Basis Blue is fine), Basis Blue numbers such as 01, 02, 03, or uppercase labels.
+- **10pt rounded boxes, used sparingly.** Every box (filled shape, panel, card, callout, button, image frame) has 10pt rounded corners. In pptxgenjs use `pres.shapes.ROUNDED_RECTANGLE` with `rectRadius: 10 / 72` (inches). PowerPoint stores the radius relative to the shape's shorter side, so set it at the final size and check it again after resizing. Panels that bleed off the slide edge are backgrounds, not boxes, and keep square edges. Never stack boxes on boxes or put the whole slide on cards.
+- **Faded imagery background.** Imagery appears only as one image fading in from a single corner of the white background (see Imagery below).
+
 ## Slide anatomy
 
-Use `LAYOUT_WIDE` (13.33 x 7.5 in) and a structured deck: a theme, one layout per frame (title, content dark, content light), title placeholders, sections, and footer elements on the layout rather than on each slide.
+Use `LAYOUT_WIDE` (13.33 x 7.5 in) and a structured deck: a theme, one layout per frame (title, content, content with gradient panel), title placeholders, sections, and footer elements on the layout rather than on each slide.
 
-- **Dark slides:** Black `000514` background. Headlines white, body Grey `F0F0F0`, labels in Basis Blue 60 percent tint.
-- **Light slides:** White background (Grey `F0F0F0` for an alternate). Headlines Black `000514`, body Dark Anchor `292521`, labels Basis Blue.
-- **Mix:** roughly half the content slides dark and half light, alternating or grouped.
-- **Footer:** page number bottom-left (x 0.7, y 7.05, 10pt). Wordmark bottom-right at about 1.1 in wide (never under the 0.78 in minimum), white on dark and black on light.
-- **Title slide:** logo may be larger. Keep any uppercase kicker well away from the logo, because the guidelines show capital-letter text paired with the logo as wrong. Text sits on the solid dark area, never over imagery.
+- **All slides:** white background with a faded imagery corner as the layout background. Headlines Black `000514`, body Dark Anchor `292521`, labels Basis Blue. Color comes from gradient panels and Basis Blue accents, not from dark backgrounds.
+- **Gradient panels:** a full-height gradient panel on one side of the slide (square edges where it bleeds off the slide), or one rounded gradient box inside the content area. Text on it is white. A panel is a layout object, placed above the background image.
+- **Footer:** page number bottom-left (x 0.7, y 7.0, 10pt). Wordmark bottom-right at about 1.1 in wide (never under the 0.78 in minimum): black on white, white when it sits on a gradient panel.
+- **Title slide:** logo may be larger. Keep any uppercase kicker well away from the logo, because the guidelines show capital-letter text paired with the logo as wrong. Text sits on white or on a gradient panel, never over imagery.
 
 ## Logo and B-Hex
 
@@ -51,22 +60,29 @@ Generate logos with the foundation skill's `scripts/logo.py` (`--on dark` for wh
 
 ## Imagery and motif
 
-Use the foundation skill's imagery (abstract glass and light) as a hero panel on the title slide, with text on a solid panel beside it. Some bundled images are only 592 px wide and look soft full-bleed, so use the larger ones or ask the brand design team for originals. Usage rights for external publication are not stated, so tell the user to confirm clearance before a deck leaves the company. The hexagon motif is welcome as bullets, markers, or a single gradient-filled emphasis shape.
+Imagery is a faded corner on the white background, never a full-bleed photo and never under text.
+
+- Use `soft-gradient-blur` or `glass-ribbons`. The other two images are too small.
+- Prefer the ready-made 16:9 files in the brand repo's `imagery/backgrounds/` (named `<image>-<corner>-16x9.jpg`). Otherwise run the foundation skill's `scripts/faded_background.py <image> --corner bottom-left --out bg.jpg` at its default settings (45 percent at the corner, faded to white by 42 percent of the width).
+- Pick the corner with the least text, bottom-left by default. A gradient panel on one side can cover the opposite side of the image, which is fine.
+- Set the faded image as the layout background (`background: { path }` in `defineSlideMaster`) so it cannot drift. Use one image per layout, and vary the image or corner between layouts for variety.
+- Keep the headline, logo, and key numbers off the strongest part of the fade. A 10pt page number may sit in the corner if `--check-text` passes. Usage rights for external publication are not stated, so tell the user to confirm clearance with Lilia (Brand Design) before a deck leaves the company. Hexagons may appear inside the imagery, but never as bullets, markers, or decorative shapes on the slide.
 
 ## Signature patterns
 
-Minimize boxes behind text. Set text directly on the background and build hierarchy with uppercase labels, size, and tint. Reserve filled shapes for one point of emphasis per slide.
+Set text directly on the white background and build hierarchy with uppercase labels, size, and Basis Blue accents. Give every slide one gradient panel or one rounded gradient box so the color balances the white, and keep boxes to that one point of emphasis. Every box has 10pt rounded corners.
 
-- **Title (dark):** headline in white, one supporting line, a hero image panel, small uppercase kicker.
-- **Stat columns (dark or light):** 3 to 4 open columns, each with an uppercase label, a large number, and a one-line description.
+- **Title:** headline in Black on white, one supporting line, small uppercase kicker in Basis Blue, a full-height gradient panel on one side, and the faded imagery corner.
+- **Split with gradient panel:** content on white on the left; a full-height Blue to Violet panel on the right holding stats or a key message in white, with thin white rules between rows.
+- **Stat columns:** 3 to 4 open columns, each with an uppercase label, a large number, and a one-line description, set on white or inside a gradient panel.
 - **Chart plus stats:** hero numbers on the left, a native chart on the right in Basis Blue.
-- **Marker grid (light):** hexagon markers with plain text labels, no row backgrounds.
-- **Rows plus emphasis (dark):** labeled open rows on the left, one gradient hexagon callout on the right.
+- **Numbered grid:** large Basis Blue numbers (01, 02, 03) with an uppercase label and plain text, no row backgrounds.
+- **Quote or callout box:** one rounded (10pt) Red to Violet or Blue to Violet box with white text, for a testimonial or one key point.
 
 ## Build workflow
 
 1. Read `basis-brand-foundation` and the general `pptx` skill.
-2. Plan the slide list, one message per slide, and assign dark or light so the mix is about 50/50.
+2. Plan the slide list, one message per slide. For each slide, decide where its gradient panel or box goes and which corner has the least text for the faded imagery.
 3. Generate the logos and any imagery with the foundation skill's tools.
 4. Build with pptxgenjs, then run the pptx skill's validator and render every slide to an image.
 5. Fix overflow and spacing, then re-render.
@@ -79,10 +95,15 @@ For copy, use `basis-brand-voice` (Business Brand voice for product and customer
 - [ ] Violet and Red used as shape accents, never as body text
 - [ ] Gradients use only the three approved recipes, as shape fills
 - [ ] Franklin Gothic Medium and Book throughout
-- [ ] Wordmark bottom-right on every content slide, white on dark and black on light, at least 0.78 in wide
+- [ ] Wordmark bottom-right on every content slide, black on white and white on a gradient panel, at least 0.78 in wide
 - [ ] No capital-letter text next to the logo
 - [ ] Page number bottom-left on every content slide
-- [ ] Roughly half the slides dark, half light
+- [ ] Every slide has a white or Grey background, with no Black or dark backgrounds
+- [ ] Every slide carries a gradient panel or box and Basis Blue accents to balance the white
+- [ ] Imagery appears only as a faded corner (standard settings), with no headline, logo, or key number on its strongest part
+- [ ] No boxes stacked on boxes, and no slide built entirely on cards
+- [ ] No hexagons used as bullets, markers, or decorative shapes
+- [ ] Every box has 10pt rounded corners (edge-bleed panels excepted)
 - [ ] Charts use Basis Blue as the primary color
 - [ ] Every statistic has a source on the slide
 - [ ] Gaps flagged to the user: type sizes, layout, chart styling, imagery rights
