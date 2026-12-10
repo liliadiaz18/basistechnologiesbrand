@@ -11,8 +11,8 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | **Source of truth** | The Figma file Basis Website Design System. Where it differs from older material, Figma wins. |
 | **Main colors** | Basis Blue `#0158FF` · Ultra Violet `#C700FF` · Crimson Red `#E8341B`, each with a 50 to 900 scale |
 | **Supporting** | BlueBlack `#0A0D10` (text) · Marigold `#FFBF3D` · Light Blue `#E6EEFF` · Lightest grey `#EEEEEE` · neutrals and status colors |
-| **Web and marketing type** | Inter (H1 in Inter Tight): Semi Bold Display to H3, Medium H4 to H6, Regular body, uppercase Semi Bold tagline |
-| **Editable files (Word, PowerPoint)** | Franklin Gothic: Medium headlines and labels, Book body |
+| **Type (everything, including PowerPoint and Word)** | Inter (H1 in Inter Tight): Semi Bold Display to H3, Medium H4 to H6, Regular body, uppercase Semi Bold tagline |
+| **PowerPoint** | Start from the [template](templates). Figma type scale and 12-column grid at 0.75 pt per px. See [Presentations](guidelines/presentations.md). |
 | **Logo** | White on dark, black on light. Min width 0.78 in. Clear space 0.075 in. |
 | **Look** | Light mode with gradient accents. Corners on the 4/8/16/24 px scale (24 for cards, 8 for buttons), stepping down when nested. No hexagon bullets. |
 | **Imagery** | A faded corner on white, not a full-bleed photo. Ready-made files in `imagery/backgrounds/`. |
@@ -27,6 +27,7 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | [`tokens/`](tokens) | Core brand tokens in `tokens.json` and `tokens.css`. Every Figma value (scales, type, spacing, radii, shadows) in `website.json` and `website.css`. |
 | [`logos/`](logos) | Wordmark and B-Hex in black and white SVG. Originals in `logos/source/`. |
 | [`fonts/`](fonts) | Inter (Light to ExtraBold) and Inter Tight (Light to ExtraBold), with licenses |
+| [`templates/`](templates) | The PowerPoint template (`.potx` and `.pptx`), built from the Figma design system |
 | [`figma/`](figma) | SVG exports of the website components and screenshots of the Figma reference sheets |
 | [`imagery/`](imagery) | Inspiration imagery, the color roles and gradients sheet, and ready-made faded backgrounds in `imagery/backgrounds/` |
 | [`skills/`](skills) | Claude skills that apply these guidelines |
@@ -44,7 +45,8 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 8. [Design Direction (December 2026)](guidelines/design-direction.md): light mode, color balance, rounded corners on the Figma scale, faded imagery backgrounds
 9. [Website Design System](guidelines/website-design-system.md): the Figma source of truth for color scales, type scale, spacing, radii, grid, shadows
 10. [Website Components](guidelines/website-components.md): inputs, select, checkbox, radio, toggle, button, link (from Figma)
-11. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
+11. [Presentations](guidelines/presentations.md): PowerPoint rules from the Figma design system, and the template
+12. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
 
 ## Using the Claude skills
 
@@ -82,7 +84,7 @@ For website builds, use the Figma-based tokens:
 
 ## Fonts and licensing
 
-Inter and Inter Tight are free Google Fonts (SIL Open Font License) and are included in six weights each. Franklin Gothic is licensed and ships with Microsoft Office, so it is not included here.
+Inter and Inter Tight are free Google Fonts (SIL Open Font License) and are included in six weights each. They are the only brand fonts, for every medium. Install them before using the PowerPoint template; in PowerPoint they show as Inter 24pt and Inter Tight.
 
 Imagery rights for external use are not confirmed. See [imagery.md](guidelines/imagery.md).
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v2026.4 (unreleased)
+
+- **Franklin Gothic is retired** (Lilia, December 2026). Inter, with Inter Tight for H1, is the only brand typeface, including PowerPoint and Word. Removed it from `typography.md`, `website-design-system.md`, the README, `tokens.json` (`font.editable` now points to `font.presentation`), `tokens.css` (`--font-editable` is an alias of `--font-web`), and all skills. `audit_file.py` no longer approves Franklin Gothic.
+- Added [Presentations](guidelines/presentations.md): PowerPoint rules taken from the Figma website design system on a 1280 x 720 px frame (0.75 pt per px): fonts as named in PowerPoint, the converted type scale, the 12-column grid, color roles, corner radii, buttons, and layouts.
+- Added [`templates/`](templates): the Basis 2026 PowerPoint template (`.potx` and `.pptx`) with 20 layouts, rebuilt from the 2021 template in the new brand. It uses only assets from this repo.
+- Updated `basis-deck` with the Figma type scale, grid, and fonts; `basis-brand-foundation` and `basis-brand-review` now apply Inter to editable files.
+- Slide type sizes and slide grids are no longer open questions.
+
 ## v2026.2 (unreleased)
 
 - Added the website design system from the Figma file "Basis Website Design System" (Styles & Components page), read-only:

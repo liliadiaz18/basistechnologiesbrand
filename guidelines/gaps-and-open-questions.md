@@ -4,8 +4,8 @@
 
 The guidelines and the Figma file are silent on these. Do not invent rules. Ask Lilia (Brand Design).
 
-- Type sizes for slides and documents (the Figma type scale is in px for screens; convert at 0.75 pt per px if you need it)
-- Layout grids for slides and print (the website grids are in [Website Design System](website-design-system.md#layout-grid))
+- Layout grids for print (slides now use the Figma 12-column grid; see [Presentations](presentations.md))
+- Chart styling (the template's Basis Blue default is not a Figma rule)
 - Color proportions, pairings, and contrast thresholds
 - Gradient angles beyond the two Figma recipes
 - Photography of people

@@ -47,7 +47,7 @@ WEB_PALETTE.update({
 WEB = True  # kept for compatibility; the Figma palette is always accepted now
 MAIN = ["Basis Blue", "Ultra Violet", "Crimson Red"]
 TINTS = [0.8, 0.6, 0.4, 0.2]
-APPROVED_FONT_PREFIXES = ("inter", "franklin gothic", "libre franklin")
+APPROVED_FONT_PREFIXES = ("inter",)  # Inter, Inter 24pt, Inter Tight. Franklin Gothic is retired.
 GENERIC_FONTS = {"sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "inherit", "initial", "cursive", "fantasy", "-apple-system", "blinkmacsystemfont", "+mn-lt", "+mj-lt", "+mn-ea", "+mj-ea", "+mn-cs", "+mj-cs", "symbol"}
 APPROVED_GRADIENTS = [
     ("Blue to Purple", ["0158FF", "C700FF"]),
@@ -220,7 +220,7 @@ def main():
     for name, n in fonts.most_common():
         low = name.lower()
         if low in GENERIC_FONTS:
-            print(f"  {name}  x{n}  generic fallback (ok only as a fallback after Inter or Franklin Gothic)")
+            print(f"  {name}  x{n}  generic fallback (ok only as a fallback after Inter)")
         elif low.startswith(APPROVED_FONT_PREFIXES):
             print(f"  {name}  x{n}  approved")
         else:
@@ -232,7 +232,7 @@ def main():
                 where = "  in: " + ", ".join(parts[:3]) + (" ..." if len(parts) > 3 else "")
                 if only_defaults:
                     where += "  [only in master, theme, or default styles: likely a default nobody typed. Confirm no visible text uses it]"
-            print(f"  {name}  x{n}  NOT APPROVED  <-- FIX (use Inter, or Franklin Gothic for editable files){where}")
+            print(f"  {name}  x{n}  NOT APPROVED  <-- FIX (use Inter, with Inter Tight for titles){where}")
     if not fonts:
         print("  none found")
 

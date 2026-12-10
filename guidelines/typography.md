@@ -1,13 +1,12 @@
 # Typography
 
-Sources: `archive/05-typography-web-marketing.pdf`, `archive/06-typography-editable.pdf`, and the Figma file **Basis Website Design System**. Where they differ, Figma wins (Lilia, December 2026).
+Sources: the Figma file **Basis Website Design System**, plus `archive/05-typography-web-marketing.pdf`. Where they differ, Figma wins (Lilia, December 2026).
 
-Basis uses two type families. Pick by where the work will live.
+Basis uses one type family everywhere: **Inter**, with **Inter Tight** for H1. That covers the website, marketing collateral, PowerPoint, Word, and anything else others will edit. Franklin Gothic is no longer used (Lilia, December 2026).
 
-| Where it lives | Family | Headline | Label | Body |
-|---|---|---|---|---|
-| Website and marketing collateral | Inter (H1 in Inter Tight) | Semi Bold for Display, H1, H2, H3. Medium for H4, H5, H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
-| Editable collateral (Word, PowerPoint, anything others will edit) | Franklin Gothic | Medium | Medium, uppercase | Book |
+| Family | Headline | Label | Body |
+|---|---|---|---|
+| Inter (H1 in Inter Tight) | Semi Bold for Display, H1, H2, H3. Medium for H4, H5, H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
 
 ## Inter
 
@@ -32,11 +31,12 @@ body       { font-family: "Inter", sans-serif; font-weight: 400; }
 .label     { font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
 ```
 
-## Franklin Gothic
+## In PowerPoint and Word
 
-- Not included in this repo. It is a licensed font that ships with Microsoft Office.
-- Use Franklin Gothic Medium for headlines and labels and Franklin Gothic Book for body copy.
-- If it is not installed, do not quietly swap in another font. Ask Lilia (Brand Design).
+- Install the files from [`fonts/`](../fonts) first. In font menus they appear as **Inter 24pt** (Regular, plus Light, Medium, SemiBold, Bold, ExtraBold) and **Inter Tight** (same weights).
+- Inter is not part of Microsoft Office. Send finished files outside the company as PDF, or embed the fonts when saving.
+- If the fonts are missing, do not quietly swap in another font. Ask Lilia (Brand Design).
+- Slide rules, with every Figma size converted to points, are in [Presentations](presentations.md).
 
 ## Samples from the guidelines
 
@@ -45,4 +45,4 @@ body       { font-family: "Inter", sans-serif; font-weight: 400; }
 
 ## Type sizes
 
-The 2026 guideline PDFs give no type sizes, line heights, or letter spacing. The website has a full type scale from Figma (Display 96 px down to XS 12 px, with H1 in Inter Tight). See [Website Design System](website-design-system.md#typography). For slides and documents, sizes are still not specified.
+The Figma type scale (Display 96 px down to XS 12 px, with H1 in Inter Tight) is the only type scale. See [Website Design System](website-design-system.md#typography). For slides, convert at 0.75 pt per px on a 1280 x 720 px frame; the converted table is in [Presentations](presentations.md#type-scale-figma-px-to-slide-pt). For Word documents, the same 0.75 factor applies (for example, body Text/M 16 px is 12pt).

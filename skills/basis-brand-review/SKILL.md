@@ -98,8 +98,8 @@ Source: `guidelines/website-design-system.md` and `guidelines/website-components
 - If the work is going outside the company, note that the usage rights for the reference images have not been confirmed, and that Lilia (Brand Design) can clear them.
 
 **Typography**
-- Website, marketing, and social collateral: Inter on the Figma scale. H1 in Inter Tight SemiBold, Display to H3 Semi Bold, H4 to H6 Medium, Regular body, uppercase Semi Bold tagline. Headings in sentence case.
-- Editable collateral (Word, PowerPoint, files others edit): Franklin Gothic. Medium for headlines and labels, Book for body, labels in uppercase.
+- Everything, including PowerPoint and Word: Inter on the Figma scale (converted at 0.75 pt per px for slides and documents). H1 in Inter Tight SemiBold, Display to H3 Semi Bold, H4 to H6 Medium, Regular body, uppercase Semi Bold tagline. Headings in sentence case.
+- Franklin Gothic is retired. Flag it in any file, including older PowerPoint and Word files, and suggest Inter 24pt and Inter Tight from the repo's `fonts/`.
 - No other typefaces, including fallbacks that appear because a font was missing.
 
 **Voice (for copy)**

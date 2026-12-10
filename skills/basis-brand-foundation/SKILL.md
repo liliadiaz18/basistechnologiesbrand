@@ -1,6 +1,6 @@
 ---
 name: "basis-brand-foundation"
-description: Basis Technologies brand rules and approved assets, built on the Figma design system: color scales, gradients, color roles, type scale, spacing, corner radii, grid, shadows, buttons and form components, and imagery direction. Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts, website pages, web forms, and UI components. Covers the color palette and hex codes, Inter and Franklin Gothic typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
+description: Basis Technologies brand rules and approved assets, built on the Figma design system: color scales, gradients, color roles, type scale, spacing, corner radii, grid, shadows, buttons and form components, and imagery direction. Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts, website pages, web forms, and UI components. Covers the color palette and hex codes, Inter and Inter Tight typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
 ---
 
 # Basis Brand Foundation
@@ -20,7 +20,7 @@ This skill is the source of truth for the Basis brand. Everything here comes fro
 ## The rules that matter most
 
 - **Colors:** Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`, each with a 50 to 900 scale (the 100 to 400 steps are the 20 to 80 percent tints). Supporting: BlueBlack `#0A0D10` (all text), Marigold `#FFBF3D`, Light Blue `#E6EEFF`, Lightest grey `#EEEEEE`. Neutrals and status colors are also approved. Black `#000514`, Dark Anchor `#292521`, and Grey `#F0F0F0` are retired.
-- **Fonts:** Inter for web and marketing collateral, on the Figma type scale: H1 in Inter Tight SemiBold, Display to H3 Semi Bold, H4 to H6 Medium, body Regular, uppercase Semi Bold tagline with 10% letter spacing. Headings in sentence case. Franklin Gothic (Book body, Medium headlines and labels) for editable collateral such as Word and PowerPoint files others will edit.
+- **Fonts:** Inter everywhere (web, marketing, PowerPoint, Word), on the Figma type scale: H1 in Inter Tight SemiBold, Display to H3 Semi Bold, H4 to H6 Medium, body Regular, uppercase Semi Bold tagline with 10% letter spacing. Headings in sentence case. In PowerPoint and Word the repo fonts show as Inter 24pt and Inter Tight; slides convert the scale at 0.75 pt per px (see the `basis-deck` skill). Franklin Gothic is no longer used anywhere.
 - **Logo:** All white over dark backgrounds or photos. All black over light backgrounds or photos. Never recolor, skew, stretch, or pair it with capital-letter text such as a tagline.
 - **B-Hex:** Sparingly, as an alternate to the full logo. Black on light, white on dark. Never recolored, never modified, never next to the full Basis logo.
 - **Roles:** Blue for text accents and CTAs. Violet and Red as highlights and object accents. Lightest grey for alternate backgrounds. BlueBlack for text, nav, and footer. Light Blue selectively. Status colors only for status.
@@ -43,7 +43,7 @@ The Basis brand design team set these rules after the guidelines were published.
 
 The Figma file "Basis Website Design System" is the source of truth for the whole brand. Full rules and component specs are in `references/website-design-system.md`.
 
-**When it applies:** everywhere. The px values are built for screens. For slides and print, convert at 0.75 pt per px. Franklin Gothic for editable files is unchanged because Figma does not cover it.
+**When it applies:** everywhere. The px values are built for screens. For slides, documents, and print, convert at 0.75 pt per px. That includes type: there is no separate font for editable files.
 
 **Key values:**
 - **Color:** the three brand colors at 500 in full 50 to 900 scales (Blue, Red, Purple, BlueBlack, Marigold). BlueBlack `#0A0D10` is the dark text and UI color. Neutrals from White to Darkest. Status colors: Success `#12A150`, Warning `#FFBF3D`, Error `#E8341B`, Info `#0158FF`, each with Subtle and Strong versions. Gradients: BluePurple and RedPurple only.
