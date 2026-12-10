@@ -11,15 +11,20 @@ Basis uses two type families. Pick by where the work will live.
 
 ## Inter
 
-- Included in this repo: [`fonts/Inter_24pt-Regular.ttf`](../fonts) and [`fonts/Inter_24pt-SemiBold.ttf`](../fonts).
-- Inter is a free Google Font, so it can be shared and installed freely.
-- The Figma type scale also uses Inter Light, Medium, Bold, and Extra Bold, and **Inter Tight** SemiBold for H1. These are free on Google Fonts but not in this repo yet.
+- Included in [`fonts/`](../fonts): Inter 24pt in Light, Regular, Medium, SemiBold, Bold, and ExtraBold (`Inter_24pt-*.ttf`), and Inter Tight in the same six weights (`InterTight-*.ttf`). Licenses: `OFL-Inter.txt` and `OFL-InterTight.txt`.
+- Inter and Inter Tight are free Google Fonts under the SIL Open Font License, so they can be shared and installed freely.
+- The Figma type scale uses all six Inter weights, and **Inter Tight** SemiBold for H1.
 - Headings are sentence case. The tagline (label) style is the only uppercase text.
 - Text color is BlueBlack `#0A0D10`.
 
 ```css
+@font-face { font-family: "Inter"; font-weight: 300; src: url("fonts/Inter_24pt-Light.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/Inter_24pt-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/Inter_24pt-Medium.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/Inter_24pt-SemiBold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/Inter_24pt-Bold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("fonts/Inter_24pt-ExtraBold.ttf"); }
+@font-face { font-family: "Inter Tight"; font-weight: 600; src: url("fonts/InterTight-SemiBold.ttf"); }
 h1         { font-family: "Inter Tight", "Inter", sans-serif; font-weight: 600; }
 h2, h3     { font-family: "Inter", sans-serif; font-weight: 600; }
 h4, h5, h6 { font-family: "Inter", sans-serif; font-weight: 500; }

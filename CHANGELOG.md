@@ -14,6 +14,7 @@
   - Buttons follow the Figma component: Basis Blue Primary or white Secondary, 8 px corners, Inter Medium, no shadow. The dark button is gone.
   - H1 is Inter Tight. Inter headings use the Figma weights (Semi Bold to H3, Medium H4 to H6).
   - Two gradients only: Blue to Purple and Red to Purple. Red to Violet to Black is retired.
+  - Added Inter Light, Medium, Bold, and ExtraBold and Inter Tight (six weights) to `fonts/` and the foundation skill's `assets/fonts/`, with OFL licenses. The new Inter files are static 24pt instances made from the Google Fonts variable font, to match the existing Inter files.
   - Updated `color.md`, `typography.md`, `design-direction.md`, the open questions, `tokens.json`, and `tokens.css` (old token names kept as aliases).
   - Updated `basis-brand-foundation`, `basis-brand-review`, and `basis-deck`. `audit_file.py` accepts the full Figma palette, flags retired colors as tidy-ups, and approves only the two gradients. `faded_background.py --check-text` now checks BlueBlack text.
 - Added [Design Direction (December 2026)](guidelines/design-direction.md): light mode with no dark backgrounds, brand color and gradients to balance the white, no hexagon bullets, 10pt rounded corners on every box, and boxes used sparingly.

@@ -52,17 +52,21 @@ Two families, chosen by where the work will live.
 | Website and marketing collateral | Inter (H1 in Inter Tight) | Semi Bold Display to H3, Medium H4 to H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
 | Editable collateral (Word, PowerPoint, files others will edit) | Franklin Gothic | Medium | Medium, uppercase | Book |
 
-- Inter files are bundled in `assets/fonts/` (Inter 24pt Regular and SemiBold). The guidelines point to the free Google Fonts download for Inter.
+- Fonts are bundled in `assets/fonts/`: Inter 24pt (`Inter_24pt-*.ttf`) and Inter Tight (`InterTight-*.ttf`), each in Light, Regular, Medium, SemiBold, Bold, and ExtraBold, with their OFL licenses.
 - Franklin Gothic is not bundled. It is expected to be installed on the user's machine (it ships with Microsoft Office). If it is missing, tell the user instead of swapping in another font silently.
 - Sample headline from the guidelines: "Bold. Robust. Declarative."
 - For Inter work, use the Figma type scale in `website-design-system.md` (Display 96, H1 64, H2 48, H3 40, H4 32, H5 24, H6 20, body 20/18/16/14/12 px). Headings are sentence case. For slides and documents, sizes are not specified: pick sensible values and say so.
-- Inter Tight and the extra Inter weights are free on Google Fonts but not bundled.
 
 HTML/CSS pattern for Inter:
 
 ```css
+@font-face { font-family: "Inter"; font-weight: 300; src: url("fonts/Inter_24pt-Light.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/Inter_24pt-Regular.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/Inter_24pt-Medium.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/Inter_24pt-SemiBold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("fonts/Inter_24pt-Bold.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("fonts/Inter_24pt-ExtraBold.ttf"); }
+@font-face { font-family: "Inter Tight"; font-weight: 600; src: url("fonts/InterTight-SemiBold.ttf"); }
 h1 { font-family: "Inter Tight", "Inter", sans-serif; font-weight: 600; }
 h2, h3 { font-weight: 600; }
 h4, h5, h6 { font-weight: 500; }

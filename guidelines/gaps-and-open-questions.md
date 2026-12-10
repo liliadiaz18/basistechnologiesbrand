@@ -21,7 +21,6 @@ The guidelines and the Figma file are silent on these. Do not invent rules. Ask 
 - Is the glass and light imagery cleared for external use, or inspiration only?
 - Are there approved overlays or scrims for text over imagery? (The faded-corner background in [Design Direction](design-direction.md) keeps text off imagery. This question only matters for text directly on an image.)
 - Are higher-resolution versions of `glass-hexagon-grid` and `glass-sphere` available?
-- Should the repo ship the extra Inter weights and Inter Tight that the Figma type scale uses?
 
 ## Settled
 

@@ -26,7 +26,7 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | [`guidelines/`](guidelines) | The written rules, one file per topic. Start here. |
 | [`tokens/`](tokens) | Core brand tokens in `tokens.json` and `tokens.css`. Every Figma value (scales, type, spacing, radii, shadows) in `website.json` and `website.css`. |
 | [`logos/`](logos) | Wordmark and B-Hex in black and white SVG. Originals in `logos/source/`. |
-| [`fonts/`](fonts) | Inter Regular and SemiBold |
+| [`fonts/`](fonts) | Inter (Light to ExtraBold) and Inter Tight (Light to ExtraBold), with licenses |
 | [`figma/`](figma) | SVG exports of the website components and screenshots of the Figma reference sheets |
 | [`imagery/`](imagery) | Inspiration imagery, the color roles and gradients sheet, and ready-made faded backgrounds in `imagery/backgrounds/` |
 | [`skills/`](skills) | Claude skills that apply these guidelines |
@@ -82,7 +82,7 @@ For website builds, use the Figma-based tokens:
 
 ## Fonts and licensing
 
-Inter is a free Google Font and is included. Franklin Gothic is licensed and ships with Microsoft Office, so it is not included here.
+Inter and Inter Tight are free Google Fonts (SIL Open Font License) and are included in six weights each. Franklin Gothic is licensed and ships with Microsoft Office, so it is not included here.
 
 Imagery rights for external use are not confirmed. See [imagery.md](guidelines/imagery.md).
 

@@ -105,7 +105,7 @@ Headings are sentence case. The tagline is the only uppercase style.
 
 Each size comes in seven treatments: Light 300, Regular 400, Medium 500, Semi Bold 600, Bold 700, Extra Bold 800, and Link (Regular 400, underlined). Letter spacing is 0 throughout.
 
-The repo only ships Inter Regular and SemiBold. The other weights and Inter Tight are free on Google Fonts.
+All six Inter weights and Inter Tight are in the repo's `fonts/` folder and this skill's `assets/fonts/`.
 
 ## Spacing
 
