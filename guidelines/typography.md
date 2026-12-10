@@ -33,6 +33,6 @@ body       { font-family: "Inter", sans-serif; font-weight: 400; }
 - Headline: "Bold. Robust. Declarative."
 - Body: "It doesn't matter what your story is. Your stories are what pushed us to make something better. We're making it to improve how we work, day in and day out. To move this industry forward. For all of us."
 
-## Not specified
+## Type sizes
 
-The guidelines give no type sizes, line heights, or letter spacing.
+The 2026 guideline PDFs give no type sizes, line heights, or letter spacing. The website has a full type scale from Figma (Display 96 px down to XS 12 px, with H1 in Inter Tight). See [Website Design System](website-design-system.md#typography). For slides and documents, sizes are still not specified.

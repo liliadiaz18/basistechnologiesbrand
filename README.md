@@ -16,15 +16,17 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 | **Look** | Light mode with gradient accents. Boxes have 10pt rounded corners. No hexagon bullets. |
 | **Imagery** | A faded corner on white, not a full-bleed photo. Ready-made files in `imagery/backgrounds/`. |
 | **Voice** | Employee Brand for HR, culture, recruiting. Business Brand for everything else. |
+| **Website UI** | Follows the Figma design system: 50 to 900 color scales, Inter type scale, 8 px spacing, 4/8/16/24 px radii, 12-column grid. See [Website Design System](guidelines/website-design-system.md). |
 
 ## What's in this repo
 
 | Folder | What it holds |
 |---|---|
 | [`guidelines/`](guidelines) | The written rules, one file per topic. Start here. |
-| [`tokens/`](tokens) | Colors, tints, gradients, and fonts as `tokens.json` and `tokens.css` for code |
+| [`tokens/`](tokens) | Brand colors, tints, gradients, and fonts in `tokens.json` and `tokens.css`. Website design system tokens from Figma in `website.json` and `website.css`. |
 | [`logos/`](logos) | Wordmark and B-Hex in black and white SVG. Originals in `logos/source/`. |
 | [`fonts/`](fonts) | Inter Regular and SemiBold |
+| [`figma/`](figma) | SVG exports of the website components and screenshots of the Figma reference sheets |
 | [`imagery/`](imagery) | Inspiration imagery, the color roles and gradients sheet, and ready-made faded backgrounds in `imagery/backgrounds/` |
 | [`skills/`](skills) | Claude skills that apply these guidelines |
 | [`archive/`](archive) | The original guideline PDFs |
@@ -39,7 +41,9 @@ The single source of truth for the Basis brand: rules, assets, design tokens, an
 6. [Logo and B-Hex](guidelines/logo.md)
 7. [Imagery](guidelines/imagery.md)
 8. [Design Direction (December 2026)](guidelines/design-direction.md): light mode, color balance, 10pt corners, faded imagery backgrounds
-9. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
+9. [Website Design System](guidelines/website-design-system.md): color scales, type scale, spacing, radii, grid, shadows (from Figma)
+10. [Website Components](guidelines/website-components.md): inputs, select, checkbox, radio, toggle, button, link (from Figma)
+11. [Gaps and Open Questions](guidelines/gaps-and-open-questions.md)
 
 ## Using the Claude skills
 
@@ -64,6 +68,17 @@ Four skills let Claude make and check Basis work on brand:
 </style>
 ```
 
+For website builds, use the Figma-based tokens:
+
+```html
+<link rel="stylesheet" href="tokens/website.css">
+<style>
+  .btn-primary { background: var(--web-color-primary-blue); color: #fff; border-radius: var(--web-radius-08);
+                 padding: var(--web-spacing-8) var(--web-spacing-16); font: 500 16px/1.5 var(--web-font); }
+  .card { border-radius: var(--web-radius-24); box-shadow: var(--web-shadow-medium); }
+</style>
+```
+
 ## Fonts and licensing
 
 Inter is a free Google Font and is included. Franklin Gothic is licensed and ships with Microsoft Office, so it is not included here.
@@ -73,7 +88,7 @@ Imagery rights for external use are not confirmed. See [imagery.md](guidelines/i
 ## Making changes
 
 1. Update the relevant file in `guidelines/`.
-2. If a color, gradient, or font changed, update `tokens/tokens.json` and `tokens/tokens.css`.
+2. If a color, gradient, or font changed, update `tokens/tokens.json` and `tokens/tokens.css`. For website design system changes, update the Figma file first, then `guidelines/website-*.md`, `tokens/website.json`, `tokens/website.css`, and the exports in `figma/`.
 3. If a skill depends on the change, update it in `skills/`.
 4. Add an entry to [CHANGELOG.md](CHANGELOG.md) and open a pull request.
 

@@ -12,6 +12,7 @@ Reports:
 Usage:
   python audit_file.py deck.pptx
   python audit_file.py page.html
+  python audit_file.py page.html --web   # website UI: also accept the Figma website palette
 """
 import re
 import sys
@@ -28,6 +29,21 @@ PALETTE = {
     "Dark Anchor": "292521",
     "Black": "000514",
 }
+# Website design system palette (Figma "Basis Website Design System"). Used only with --web.
+_SCALES = {
+    "Blue": ["E6EEFF", "CCDEFF", "99BCFF", "679BFF", "3479FF", "0158FF", "0146CC", "013599", "002366", "001233"],
+    "Red": ["FDEBE8", "FAD6D1", "F6AEA4", "F18576", "ED5D49", "E8341B", "BA2A16", "8B1F10", "5D150B", "2E0A05"],
+    "Purple": ["F9E5FF", "F4CCFF", "E999FF", "DD66FF", "D233FF", "C700FF", "9F00CC", "770099", "500066", "280033"],
+    "BlueBlack": ["E7E7E7", "CECFCF", "9D9E9F", "6C6E70", "3B3D40", "0A0D10", "080A0D", "06080A", "040506", "020303"],
+    "Marigold": ["FFF9EC", "FFF2D8", "FFE5B1", "FFD98B", "FFCC64", "FFBF3D", "CC9931", "997325", "664C18", "33260C"],
+}
+WEB_PALETTE = {f"{fam}/{step}": hexv for fam, vals in _SCALES.items() for step, hexv in zip([50, 100, 200, 300, 400, 500, 600, 700, 800, 900], vals)}
+WEB_PALETTE.update({
+    "Neutral/Lightest": "EEEEEE", "Neutral/Lighter": "CCCCCC", "Neutral/Light": "AAAAAA", "Neutral/Medium": "666666",
+    "Neutral/Dark": "444444", "Neutral/Darker": "222222", "Neutral/Darkest": "000000",
+    "Status/Success/Subtle": "E8F7EF", "Status/Success/Default": "12A150", "Status/Success/Strong": "0B6B36",
+})
+WEB = False
 MAIN = ["Basis Blue", "Ultra Violet", "Crimson Red"]
 TINTS = [0.8, 0.6, 0.4, 0.2]
 APPROVED_FONT_PREFIXES = ("inter", "franklin gothic", "libre franklin")
@@ -67,6 +83,10 @@ def classify(h):
         for p in TINTS:
             if dist(c, mix_white(PALETTE[name], p)) <= 3:
                 return f"tint: {int(p * 100)}% {name}", None
+    if WEB:
+        for name, hexv in WEB_PALETTE.items():
+            if h == hexv:
+                return f"website palette: {name}", None
     best = min(PALETTE.items(), key=lambda kv: dist(c, rgb(kv[1])))
     d = dist(c, rgb(best[1]))
     if d <= 25:
@@ -168,9 +188,12 @@ def find_gradients(text):
 
 
 def main():
-    if len(sys.argv) != 2:
+    global WEB
+    args = [a for a in sys.argv[1:] if a != "--web"]
+    WEB = "--web" in sys.argv[1:]
+    if len(args) != 1:
         sys.exit(__doc__)
-    path = Path(sys.argv[1])
+    path = Path(args[0])
     text = read_text(path)
 
     colors = find_colors(text)

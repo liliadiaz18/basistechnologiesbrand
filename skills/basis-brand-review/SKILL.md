@@ -7,11 +7,11 @@ description: Review any piece of work against the Basis Technologies brand guide
 
 Audit work against the 2026 Basis Brand Guidelines. Be direct and specific. Give people a clear verdict and exact fixes, not general advice.
 
-If the `basis-brand-foundation` skill is available, read its `references/brand-reference.md` and `references/color-roles-gradients-imagery.md` for full details, hex codes, and the reference images. The checklist below is enough for most reviews.
+If the `basis-brand-foundation` skill is available, read its `references/brand-reference.md` and `references/color-roles-gradients-imagery.md` for full details, hex codes, and the reference images. For a website, web form, or HTML or React UI, also read its `references/website-design-system.md`. The checklist below is enough for most reviews.
 
 ## Process
 
-1. Identify what the work is (slide, doc, web, email, social, print) and its audience. This decides the font family and voice.
+1. Identify what the work is (slide, doc, web, email, social, print) and its audience. This decides the font family and voice. If it is website or product UI, also run the "Website UI" checks below.
 2. Look at the actual work. For images and PDFs, view them. For PPTX, DOCX, XLSX, SVG, or HTML source files, also run the audit script (below) so colors and fonts are checked exactly, not by eye.
 3. If the work has a logo or text over a photo or gradient image, run the contrast check (below) on that area.
 4. Run the checklist. Mark each item Pass, Fail, or Cannot tell.
@@ -23,6 +23,7 @@ If the `basis-brand-foundation` skill is available, read its `references/brand-r
 
 ```bash
 python scripts/audit_file.py deck.pptx        # colors, fonts, and gradients found in a source file
+python scripts/audit_file.py page.html --web   # website UI: also accepts the Figma website palette
 python scripts/check_contrast.py bg.jpg --box 0.05 0.05 0.25 0.1   # from basis-brand-foundation: is the logo readable there?
 ```
 
@@ -59,7 +60,8 @@ These are rules, not judgment calls. A miss goes under Fix first. Source: `guide
 - Imagery as a background is one faded corner on white (`soft-gradient-blur` or `glass-ribbons`, about 45 percent at the corner, fading to white). Full-strength imagery behind a whole page, or text set directly on unfaded imagery, is a fix.
 
 **Color**
-- Only palette colors: Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`, Light Blue `#E6EEFF`, Grey `#F0F0F0`, Dark Anchor `#292521`, Black `#000514`, plus 80, 60, 40, and 20 percent tints of the main colors.
+- For website UI, the Figma website palette is also allowed (50 to 900 scales, BlueBlack, Marigold, neutrals, status colors). Run the audit script with `--web`.
+- Everything else: only palette colors: Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`, Light Blue `#E6EEFF`, Grey `#F0F0F0`, Dark Anchor `#292521`, Black `#000514`, plus 80, 60, 40, and 20 percent tints of the main colors.
 - Check hex values with the audit script when you have a source file. A color that is far from every palette color is a fix. A color within a hair of a palette color (for example `#0057FF`) is a tidy-up to the exact hex. `#0000FF` is a different blue and a fix.
 
 **Color roles**
@@ -75,8 +77,20 @@ These are rules, not judgment calls. A miss goes under Fix first. Source: `guide
 - Logo over a gradient follows its darkness: white on the blue, violet, red, and dark gradients.
 
 **Buttons**
-- Blue button (`#0158FF`) or dark button with white text. 10pt rounded corners and a soft shadow. Inter Regular, sentence case.
+- Website UI: use the Figma button (see Website UI above).
+- Everything else: blue button (`#0158FF`) or dark button with white text. 10pt rounded corners and a soft shadow. Inter Regular, sentence case.
 - Size and shadow values are not specified. Do not fail them.
+
+**Website UI (Figma design system)**
+Only for websites, landing pages, web forms, and HTML or React UI. Source: `guidelines/website-design-system.md` and `guidelines/website-components.md` in the brand repo, from the Figma file "Basis Website Design System".
+- Colors come from the website palette. Dark text and UI use BlueBlack `#0A0D10`. Status messages use the matching status color (Subtle background, Default icon, Strong text).
+- Type follows the scale: Display 96, H1 64 (Inter Tight), H2 48, H3 40, H4 32, H5 24, H6 20, body 20, 18, 16, 14, 12. Headings in sentence case. Tagline is the only uppercase style.
+- Spacing uses the 4 and 8 px steps. Odd values such as 13 px or 22 px gaps are a tidy-up.
+- Corner radius is 4, 8, 16, or 24 px, and nested containers step down one size. A web UI box at 10pt is not a fix here, but note that web work follows the Figma scale.
+- Layout fits the 12-column desktop grid (32 px gutters, 64 px margins) or the 4-column mobile grid (20 px gutters and margins).
+- Form fields: 48 px tall, 8 px radius, `#AAAAAA` border, label above in Inter Medium 16, helper text below in `#666666`. Focus is a 2 px Basis Blue border. Errors are a Red border plus a red message that says what to do.
+- Buttons: Primary is Basis Blue with white Inter Medium 16 and an arrow, Secondary is white with Basis Blue text, both 8 px radius with 8 by 16 px padding. Disabled is 40 percent opacity.
+- Components not in the Figma file (navigation, cards, modals) are judgment calls, not failures. Suggest checking with Lilia (Brand Design).
 
 **Imagery**
 - Fits the visual direction: abstract 3D glass and light, blue-dominant with warm coral or pink contrast. Hexagons are welcome inside imagery, never as bullets or markers.

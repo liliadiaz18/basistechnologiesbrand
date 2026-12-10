@@ -27,6 +27,8 @@ Gradients: only Blue to Violet, Red to Violet, and Red to Violet to Black, with 
 
 Charts: the guidelines are silent on charts. Default to Basis Blue as the primary series color, stay inside the palette and its tints, and say that this is a default.
 
+Decks do not use the website design system from Figma (its 50 to 900 color scales, Marigold, status colors, or 4 to 24 px radius scale). Those are for web UI. A deck about the website may show website screenshots or the component SVGs from the brand repo's `figma/` folder as images.
+
 ## Typography
 
 Decks are editable collateral, so use Franklin Gothic: Medium for headlines and labels, Book for body. Labels are uppercase. In pptxgenjs, set the theme fonts to `Franklin Gothic Medium` (heading) and `Franklin Gothic Book` (body) and let placeholders inherit them.

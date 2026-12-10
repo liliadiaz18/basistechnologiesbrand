@@ -1,6 +1,6 @@
 ---
 name: "basis-brand-foundation"
-description: Basis Technologies brand rules and approved assets, including gradients, color roles, buttons, and imagery direction. Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts. Covers the color palette and hex codes, Inter and Franklin Gothic typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
+description: Basis Technologies brand rules and approved assets, including gradients, color roles, buttons, imagery direction, and the website design system from Figma (color scales, type scale, spacing, radii, grid, shadows, and form components). Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts, website pages, web forms, and UI components. Covers the color palette and hex codes, Inter and Franklin Gothic typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
 ---
 
 # Basis Brand Foundation
@@ -11,10 +11,11 @@ This skill is the source of truth for the 2026 Basis Brand Guidelines. Everythin
 
 1. Read `references/brand-reference.md` before producing or judging any Basis-branded work. It is short and holds every rule, hex code, and font decision.
 2. For anything with gradients, backgrounds, buttons, color roles, or imagery, also read `references/color-roles-gradients-imagery.md`.
-3. For logo files, run `scripts/logo.py` (see below) instead of hand-editing SVGs.
-4. For fonts, use the files in `assets/fonts/` or the system font named in the reference. See the font table in the reference.
-5. For writing, also follow the `basis-brand-voice` skill if it is available. Otherwise use the voice section of the reference.
-6. For a review of finished work, use the `basis-brand-review` skill if it is available.
+3. For a website, landing page, web form, or HTML or React UI, also read `references/website-design-system.md` and use the CSS variables in `assets/tokens/website.css`. See "Website design system" below.
+4. For logo files, run `scripts/logo.py` (see below) instead of hand-editing SVGs.
+5. For fonts, use the files in `assets/fonts/` or the system font named in the reference. See the font table in the reference.
+6. For writing, also follow the `basis-brand-voice` skill if it is available. Otherwise use the voice section of the reference.
+7. For a review of finished work, use the `basis-brand-review` skill if it is available.
 
 ## The rules that matter most
 
@@ -36,6 +37,23 @@ The Basis brand design team set these rules after the guidelines were published.
 3. **No hexagon bullets.** Never use hexagons as bullets, list markers, or step markers. Use standard round bullets (Basis Blue is fine), numbers such as 01, 02, 03 in Basis Blue, or plain uppercase labels. The B-Hex logo rules are unchanged.
 4. **Rounded boxes, used sparingly.** Every box has 10pt rounded corners: filled shapes, panels, cards, callouts, buttons, and image frames (10pt is about 0.139 inch, 3.5 mm, or 13 px at 96 ppi, and `border-radius: 10pt` in CSS). Panels that bleed off the edge of the page or slide are backgrounds, not boxes, and keep square edges. In PowerPoint the corner radius scales with the shape's size, so set it after the shape has its final size and check it again after resizing. Keep boxes to a minimum: never stack boxes on boxes or put a whole layout on cards.
 5. **Imagery as a faded background.** Use imagery only as one image fading in from a single corner of a white page: `soft-gradient-blur` or `glass-ribbons`, 45 percent opacity at the corner, smoothly faded to pure white by 42 percent of the width, bottom-left by default (pick the corner with the least text). Make it with `scripts/faded_background.py` (below). Do not put full-strength imagery behind a whole page, or text directly on unfaded imagery.
+
+## Website design system (from Figma)
+
+The website and digital product UI follow the Figma file "Basis Website Design System". Full rules and component specs are in `references/website-design-system.md`. Figma is the source of truth for these values.
+
+**When it applies:** websites, landing pages, web forms, and HTML or React UI. Slides, documents, print, and emails that are not web UI keep the rules above (10pt boxes, the seven-color palette, Franklin Gothic for editable files).
+
+**Key values:**
+- **Color:** the three brand colors at 500 in full 50 to 900 scales (Blue, Red, Purple, BlueBlack, Marigold). BlueBlack `#0A0D10` is the dark text and UI color. Neutrals from White to Darkest. Status colors: Success `#12A150`, Warning `#FFBF3D`, Error `#E8341B`, Info `#0158FF`, each with Subtle and Strong versions. Gradients: BluePurple and RedPurple only.
+- **Type:** Inter, with H1 in Inter Tight. Display 96, H1 64, H2 48, H3 40 (Semi Bold), H4 32, H5 24, H6 20 (Medium). Tagline 16 Semi Bold, uppercase, 10% tracking. Body XL 20, L 18, M 16, S 14, XS 12 at 150% line height. Headings in sentence case.
+- **Spacing:** 0, 4, then steps of 8 up to 200.
+- **Radius:** 4, 8, 16, 24 px. Nested containers step down one size each level (24 > 16 > 08 > 04). Buttons and inputs use 8.
+- **Grid:** desktop 12 columns, 32 px gutters, 64 px margins. Mobile 4 columns, 20 px gutters, 20 px margins.
+- **Shadows:** xxsmall to xxlarge, plus Fan Cards for fanned card stacks.
+- **Components:** text, password, and search inputs, textarea, select, checkbox, radio, toggle, button (Primary blue, Secondary white), and link. Inputs are 48 px tall with an 8 px radius, a `#AAAAAA` border, a BlueBlack border on hover, a 2 px Basis Blue border on focus, and a Red border with a red message on error.
+
+Use the `--web-*` variables in `assets/tokens/website.css` instead of typing values. Do not invent components that are not in the reference. Say so and suggest asking Lilia (Brand Design). Where Figma and the brand guidelines differ (radius, dark color, Marigold, button style, Inter Tight), follow Figma for web UI and say which rule you used. The differences are listed at the end of Part 1 of the reference.
 
 ## Logo assets and the logo script
 
@@ -87,8 +105,8 @@ Do not invent rules for these. Use sensible defaults, say that the guideline is 
 
 - Gradient angles and stop positions beyond the three supplied recipes
 - Photography of people, illustration style, and the usage rights of the imagery
-- Button size and shadow values (the corner radius is 10pt, see Design team direction)
-- Grid, layout, margins, and type sizes
+- Button size and shadow values outside web UI (the corner radius is 10pt, see Design team direction). Web buttons are specified in `references/website-design-system.md`.
+- Grid, layout, margins, and type sizes outside web UI. The website has all of these in `references/website-design-system.md`.
 - Color proportions and approved color pairings
 - Contrast and accessibility thresholds
 - Icon style, charts, and data visualization

@@ -57,4 +57,6 @@ There are three gradients. All are labeled "Shape Fill" on the color sheet. Use 
 
 The color sheet shows two "Contact Us" buttons: a dark button with white text and a Basis Blue button with white text. Both have 10pt rounded corners (see [Design Direction](design-direction.md)), a soft shadow, and sentence-case Inter Regular text. Size and shadow are not specified.
 
+The website has its own button spec and extended palette from Figma. See [Website Design System](website-design-system.md) and [Website Components](website-components.md#button).
+
 Open question: the sheet names Dark Anchor `#292521` for CTA buttons, but the dark button in the mock is closer to `#0A0E11`. Use `#292521` until this is confirmed.

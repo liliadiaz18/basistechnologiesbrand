@@ -2,6 +2,13 @@
 
 ## v2026.2 (unreleased)
 
+- Added the website design system from the Figma file "Basis Website Design System" (Styles & Components page), read-only:
+  - [`guidelines/website-design-system.md`](guidelines/website-design-system.md): color scales, neutrals, status colors, gradients, type scale, spacing, corner radii and nesting, layout grids, shadows, and glass effects.
+  - [`guidelines/website-components.md`](guidelines/website-components.md): specs for text, password, and search inputs, textarea, select, checkbox, radio, toggle, button, and link.
+  - [`tokens/website.json`](tokens/website.json) and [`tokens/website.css`](tokens/website.css) with `--web-*` variables.
+  - [`figma/`](figma): SVG exports of every component set and PNG screenshots of the reference sheets.
+  - Logged where Figma and the guidelines differ (radius, dark color, Marigold, button, Inter Tight) in the open questions.
+  - Updated `basis-brand-foundation`, `basis-brand-review`, and `basis-deck` to use the website rules for web work. `audit_file.py` has a new `--web` flag that accepts the website palette.
 - Added [Design Direction (December 2026)](guidelines/design-direction.md): light mode with no dark backgrounds, brand color and gradients to balance the white, no hexagon bullets, 10pt rounded corners on every box, and boxes used sparingly.
 - Made the faded imagery background the standard: one image (`soft-gradient-blur` or `glass-ribbons`) fading in from a single corner of a white page, at 45 percent opacity at the corner and faded to white by 42 percent of the width.
 - Added `imagery/backgrounds/`, eight ready-made 16:9 faded backgrounds (both images, all four corners) built from the full-size originals.
