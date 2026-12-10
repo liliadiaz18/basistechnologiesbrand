@@ -182,8 +182,9 @@ Figma wins wherever it differs from the 2026 guideline PDFs. These are the chang
 | Buttons | Basis Blue Primary or white Secondary, 8 px corners, Inter Medium, no shadow | Blue or dark, 10pt corners, soft shadow, Inter Regular |
 | Headline font | Inter Tight for H1, Inter for the rest | Inter Semibold |
 | Gradients | Blue to Purple and Red to Purple | Those two plus Red to Violet to Black |
+| Editable files (PowerPoint, Word) | Inter and Inter Tight, on this type scale converted at 0.75 pt per px | Franklin Gothic |
 
-Franklin Gothic for editable files is unchanged, because the Figma file does not cover it.
+For slides, see the `basis-deck` skill.
 
 ---
 

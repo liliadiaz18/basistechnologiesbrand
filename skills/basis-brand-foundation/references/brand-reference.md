@@ -45,17 +45,16 @@ CSS tokens:
 
 ## Typography
 
-Two families, chosen by where the work will live.
+One family for everything: web, marketing, PowerPoint, Word, and any file others will edit. Franklin Gothic is no longer used (Lilia, December 2026).
 
-| Situation | Family | Headline | Label | Body |
-|---|---|---|---|---|
-| Website and marketing collateral | Inter (H1 in Inter Tight) | Semi Bold Display to H3, Medium H4 to H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
-| Editable collateral (Word, PowerPoint, files others will edit) | Franklin Gothic | Medium | Medium, uppercase | Book |
+| Family | Headline | Label | Body |
+|---|---|---|---|
+| Inter (H1 in Inter Tight) | Semi Bold Display to H3, Medium H4 to H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
 
 - Fonts are bundled in `assets/fonts/`: Inter 24pt (`Inter_24pt-*.ttf`) and Inter Tight (`InterTight-*.ttf`), each in Light, Regular, Medium, SemiBold, Bold, and ExtraBold, with their OFL licenses.
-- Franklin Gothic is not bundled. It is expected to be installed on the user's machine (it ships with Microsoft Office). If it is missing, tell the user instead of swapping in another font silently.
+- In PowerPoint and Word, the bundled files show as **Inter 24pt** (with Medium, SemiBold, and other weights as separate entries such as Inter 24pt SemiBold) and **Inter Tight** (Inter Tight SemiBold for titles). They are not part of Microsoft Office, so tell the user to install them from `assets/fonts/` and to share finished files as PDF or with fonts embedded. Never swap in another font silently.
 - Sample headline from the guidelines: "Bold. Robust. Declarative."
-- For Inter work, use the Figma type scale in `website-design-system.md` (Display 96, H1 64, H2 48, H3 40, H4 32, H5 24, H6 20, body 20/18/16/14/12 px). Headings are sentence case. For slides and documents, sizes are not specified: pick sensible values and say so.
+- For Inter work, use the Figma type scale in `website-design-system.md` (Display 96, H1 64, H2 48, H3 40, H4 32, H5 24, H6 20, body 20/18/16/14/12 px). Headings are sentence case. For slides, convert on a 1280 x 720 px frame at 0.75 pt per px (the `basis-deck` skill has the full table: titles 36pt Inter Tight SemiBold, body 15pt Inter 24pt, taglines 12pt SemiBold). For Word, use the same 0.75 factor.
 
 HTML/CSS pattern for Inter:
 

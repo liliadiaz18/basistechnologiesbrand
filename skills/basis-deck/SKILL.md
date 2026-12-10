@@ -1,6 +1,6 @@
 ---
 name: "basis-deck"
-description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, light mode with gradient accents, rounded boxes on the Figma radius scale, faded imagery backgrounds). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
+description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Inter Tight and Inter on the Figma type scale and grid, white or black logo, light mode with gradient accents, rounded boxes on the Figma radius scale, faded imagery backgrounds). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
 ---
 
 # Basis-Branded PowerPoint Decks
@@ -31,13 +31,17 @@ Charts: the guidelines are silent on charts. Default to Basis Blue as the primar
 
 A deck about the website may show website screenshots or the component SVGs from the brand repo's `figma/` folder as images.
 
-## Typography
+## Typography and grid (from the Figma design system)
 
-Decks are editable collateral, so use Franklin Gothic: Medium for headlines and labels, Book for body, in BlueBlack. The Figma file does not cover Franklin Gothic, so this is unchanged. Labels are uppercase. In pptxgenjs, set the theme fonts to `Franklin Gothic Medium` (heading) and `Franklin Gothic Book` (body) and let placeholders inherit them.
+Slides use the website design system, converted on a **1280 x 720 px frame**: 1 px = 0.75 pt = 1/96 in. The full table is in the brand repo's `guidelines/presentations.md`, and the repo's `templates/Basis_2026_Presentation_Template.potx` already has it built in. Franklin Gothic is no longer used.
 
-Franklin Gothic ships with Microsoft Office but is not installed in the sandbox, so previews use a substitute with different widths. Leave about 10 percent slack in text boxes and tell the user to open the file in PowerPoint to confirm fit. If the user is on Inter (web or non-editable collateral), use the foundation skill's Inter rules instead.
+**Fonts.** Set the theme fonts to `Inter Tight SemiBold` (heading) and `Inter 24pt` (body), the names the repo's font files register in PowerPoint. Use `Inter 24pt SemiBold` for taglines and big numbers and `Inter 24pt Medium` for subtitles, names, quotes, and button labels. The fonts are in the foundation skill's `assets/fonts/`. Tell the user to install them from the repo's `fonts/` folder, because they do not ship with Office, and to share decks outside the company as PDF or with fonts embedded. For previews, install the same files in the sandbox (`cp assets/fonts/*.ttf ~/.fonts && fc-cache -f`) so the render matches PowerPoint.
 
-The guidelines give no type sizes. Working defaults: titles 36pt, body 16 to 20pt, labels 14pt with `charSpacing` 3, captions and sources 10 to 11pt, hero numbers 60 to 66pt. Say these are defaults.
+**Type scale (pt).** Section number 72 (Display). Title slide and section titles 48 (H1, Inter Tight). Slide titles 36 (H2 size, Inter Tight). Big numbers 48, Inter SemiBold. Quote 24 to 30, Inter Medium. Subtitles and agenda items 18 (H5, Medium). Body 15 (Text/XL). Column text and captions 13.5 (Text/L). Descriptions 12 (Text/M). Sources, page numbers, chart labels 10.5 (Text/S). Tagline 12, SemiBold, uppercase, letter spacing 1.2pt (10%). Line height 120% for titles, 150% for body, 100% for big numbers. Headings in sentence case; the tagline is the only uppercase text. Nothing smaller than 10.5pt.
+
+**Grid.** 12 columns, 0.667 in (64 px) side and top margins, 0.333 in (32 px) gutters, 0.694 in columns. Column `c` starts at `0.667 + (c - 1) * 1.0278` in; `n` columns span `n * 0.694 + (n - 1) * 0.333` in. Spacing in 8 px steps (1/12 in). Titles at y 0.667 in, content from y 1.667 in, footer at y 6.917 in. Side gradient panels are 4.667 in wide, bleed off the edge, and hold content on columns 9 to 12.
+
+**Buttons** (when a slide needs a call to action): Figma `Form / Button`. Primary Basis Blue fill with a white label, Secondary white with a Basis Blue label (use Secondary on a gradient). 6pt corners, 6 by 12pt padding, Inter 24pt Medium 12pt, arrow after the label, no shadow.
 
 ## Design team direction (December 2026)
 
@@ -55,7 +59,7 @@ Use `LAYOUT_WIDE` (13.33 x 7.5 in) and a structured deck: a theme, one layout pe
 
 - **All slides:** white background with a faded imagery corner as the layout background. Headlines and body BlueBlack `0A0D10`, labels Basis Blue. Color comes from gradient panels and Basis Blue accents, not from dark backgrounds.
 - **Gradient panels:** a full-height gradient panel on one side of the slide (square edges where it bleeds off the slide), or one rounded gradient box inside the content area. Text on it is white. A panel is a layout object, placed above the background image.
-- **Footer:** page number bottom-left (x 0.7, y 7.0, 10pt). Wordmark bottom-right at about 1.1 in wide (never under the 0.78 in minimum): black on white, white when it sits on a gradient panel.
+- **Footer:** page number bottom-left (x 0.667, y 6.917, 10.5pt Inter 24pt). Wordmark bottom-right at about 1.1 in wide (never under the 0.78 in minimum): black on white, white when it sits on a gradient panel.
 - **Title slide:** logo may be larger. Keep any uppercase kicker well away from the logo, because the guidelines show capital-letter text paired with the logo as wrong. Text sits on white or on a gradient panel, never over imagery.
 
 ## Logo and B-Hex
@@ -70,7 +74,7 @@ Imagery is a faded corner on the white background, never a full-bleed photo and 
 - Prefer the ready-made 16:9 files in the brand repo's `imagery/backgrounds/` (named `<image>-<corner>-16x9.jpg`). Otherwise run the foundation skill's `scripts/faded_background.py <image> --corner bottom-left --out bg.jpg` at its default settings (45 percent at the corner, faded to white by 42 percent of the width).
 - Pick the corner with the least text, bottom-left by default. A gradient panel on one side can cover the opposite side of the image, which is fine.
 - Set the faded image as the layout background (`background: { path }` in `defineSlideMaster`) so it cannot drift. Use one image per layout, and vary the image or corner between layouts for variety.
-- Keep the headline, logo, and key numbers off the strongest part of the fade. A 10pt page number may sit in the corner if `--check-text` passes. Usage rights for external publication are not stated, so tell the user to confirm clearance with Lilia (Brand Design) before a deck leaves the company. Hexagons may appear inside the imagery, but never as bullets, markers, or decorative shapes on the slide.
+- Keep the headline, logo, and key numbers off the strongest part of the fade. A 10.5pt page number may sit in the corner if `--check-text` passes. Usage rights for external publication are not stated, so tell the user to confirm clearance with Lilia (Brand Design) before a deck leaves the company. Hexagons may appear inside the imagery, but never as bullets, markers, or decorative shapes on the slide.
 
 ## Signature patterns
 
@@ -98,7 +102,8 @@ For copy, use `basis-brand-voice` (Business Brand voice for product and customer
 - [ ] Only palette colors and Figma scale steps, with no retired colors (`000514`, `292521`, `F0F0F0`)
 - [ ] Violet and Red used as shape accents, never as body text
 - [ ] Gradients use only Blue to Purple and Red to Purple, as shape fills
-- [ ] Franklin Gothic Medium and Book throughout
+- [ ] Inter Tight SemiBold titles and Inter 24pt body on the Figma type scale (converted at 0.75 pt per px); no Franklin Gothic
+- [ ] Content on the 12-column grid with 0.667 in margins and 0.333 in gutters
 - [ ] Wordmark bottom-right on every content slide, black on white and white on a gradient panel, at least 0.78 in wide
 - [ ] No capital-letter text next to the logo
 - [ ] Page number bottom-left on every content slide
@@ -110,4 +115,4 @@ For copy, use `basis-brand-voice` (Business Brand voice for product and customer
 - [ ] Every box has corners from the Figma scale: 18pt cards and panels, 6pt buttons, one step down when nested (edge-bleed panels excepted)
 - [ ] Charts use Basis Blue as the primary color
 - [ ] Every statistic has a source on the slide
-- [ ] Gaps flagged to the user: type sizes, layout, chart styling, imagery rights
+- [ ] Gaps flagged to the user: fonts to install, chart styling (a default, not a Figma rule), imagery rights
