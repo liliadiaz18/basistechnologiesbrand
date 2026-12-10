@@ -1,8 +1,8 @@
-# Website Design System and Components (reference)
+# Figma Design System and Components (reference)
 
 Copied from `guidelines/website-design-system.md` and `guidelines/website-components.md` in the brand repo, which come from the Figma file "Basis Website Design System". Keep this file in sync with those two. The CSS variables are in this skill's `assets/tokens/website.css`. The brand repo's `figma/` folder has SVGs of every component and screenshots of each reference sheet.
 
-Use these rules for websites, landing pages, web forms, and HTML or React UI. Slides, documents, and print follow `brand-reference.md` and the design direction instead.
+Figma is the source of truth for the whole brand. Where it differs from the older guidelines, Figma wins (Lilia, December 2026). The px values are built for screens; for slides and print, convert at 0.75 pt per px.
 
 # Part 1: Website Design System
 
@@ -12,7 +12,7 @@ Machine-readable values: `tokens/website.json` and `tokens/website.css`. Compone
 
 ## Where these rules apply
 
-These are the rules for the **website and digital product UI**: web pages, landing pages, forms, and HTML or React builds. Slides, documents, print, and event graphics keep following Color, Typography, and Design Direction. The main colors, the gradients, Inter, and light mode are the same in both. Where the two differ, see How this fits the rest of the brand.
+These values were built for the website and digital product UI, and they are also the brand's source of truth. Where this file and the older guideline PDFs differ, this file wins for all materials (Lilia, December 2026). Color, Typography, and Design Direction have been updated to match. For slides and print, convert px to pt at 96 px per inch (multiply by 0.75).
 
 ## Color
 
@@ -169,20 +169,21 @@ Three Figma glass treatments, all with Refraction 80, Depth 20, Dispersion 50, F
 
 These are Figma glass effect settings. CSS has no exact match. A close web stand-in is a translucent fill with `backdrop-filter: blur()`, but say it is an approximation.
 
-## How this fits the rest of the brand
+## What changed from the older guidelines
 
-The Figma file agrees with the brand guidelines on the main colors, the tints, the two gradients it includes, Inter, and light backgrounds. These points differ. Until Lilia (Brand Design) settles them, use the Figma value for website work and the guideline value for everything else.
+Figma wins wherever it differs from the 2026 guideline PDFs. These are the changes that follow:
 
-| Topic | Website (Figma) | Brand guidelines |
+| Topic | Now (Figma) | Before |
 |---|---|---|
-| Corner radius | 4, 8, 16, 24 px scale with nesting | 10pt (about 13 px) on every box |
+| Corner radius | 4, 8, 16, 24 px scale with nesting (3, 6, 12, 18pt) | 10pt on every box |
 | Dark text and dark UI | BlueBlack `#0A0D10` | Black `#000514` for headlines, Dark Anchor `#292521` for body, nav, footer |
-| Extra colors | Marigold, full 50 to 900 scales, neutrals, status colors | Three main colors, four supporting colors, 80 to 20 percent tints |
-| Primary button | Basis Blue, 8 px corners, no shadow | Blue or dark, 10pt corners, soft shadow, Inter Regular |
-| Headline font | Inter Tight for H1, Inter for the rest | Inter Semibold for web |
-| Third gradient | Not in Figma | Red to Violet to Black |
+| Alternate background | Lightest grey `#EEEEEE` | Grey `#F0F0F0` |
+| Palette | Full 50 to 900 scales, Marigold, neutrals, status colors | Three main colors, four supporting colors, 80 to 20 percent tints |
+| Buttons | Basis Blue Primary or white Secondary, 8 px corners, Inter Medium, no shadow | Blue or dark, 10pt corners, soft shadow, Inter Regular |
+| Headline font | Inter Tight for H1, Inter for the rest | Inter Semibold |
+| Gradients | Blue to Purple and Red to Purple | Those two plus Red to Violet to Black |
 
-These are logged in Gaps and Open Questions.
+Franklin Gothic for editable files is unchanged, because the Figma file does not cover it.
 
 ---
 

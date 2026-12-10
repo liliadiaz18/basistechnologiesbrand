@@ -1,25 +1,30 @@
 # Typography
 
-Source: `archive/05-typography-web-marketing.pdf` and `archive/06-typography-editable.pdf`.
+Sources: `archive/05-typography-web-marketing.pdf`, `archive/06-typography-editable.pdf`, and the Figma file **Basis Website Design System**. Where they differ, Figma wins (Lilia, December 2026).
 
 Basis uses two type families. Pick by where the work will live.
 
 | Where it lives | Family | Headline | Label | Body |
 |---|---|---|---|---|
-| Website and marketing collateral | Inter | Semibold | Semibold, uppercase | Regular |
+| Website and marketing collateral | Inter (H1 in Inter Tight) | Semi Bold for Display, H1, H2, H3. Medium for H4, H5, H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
 | Editable collateral (Word, PowerPoint, anything others will edit) | Franklin Gothic | Medium | Medium, uppercase | Book |
 
 ## Inter
 
 - Included in this repo: [`fonts/Inter_24pt-Regular.ttf`](../fonts) and [`fonts/Inter_24pt-SemiBold.ttf`](../fonts).
 - Inter is a free Google Font, so it can be shared and installed freely.
+- The Figma type scale also uses Inter Light, Medium, Bold, and Extra Bold, and **Inter Tight** SemiBold for H1. These are free on Google Fonts but not in this repo yet.
+- Headings are sentence case. The tagline (label) style is the only uppercase text.
+- Text color is BlueBlack `#0A0D10`.
 
 ```css
 @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/Inter_24pt-Regular.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/Inter_24pt-SemiBold.ttf"); }
-h1, h2, h3 { font-family: "Inter", sans-serif; font-weight: 600; }
+h1         { font-family: "Inter Tight", "Inter", sans-serif; font-weight: 600; }
+h2, h3     { font-family: "Inter", sans-serif; font-weight: 600; }
+h4, h5, h6 { font-family: "Inter", sans-serif; font-weight: 500; }
 body       { font-family: "Inter", sans-serif; font-weight: 400; }
-.label     { font-weight: 600; text-transform: uppercase; }
+.label     { font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
 ```
 
 ## Franklin Gothic

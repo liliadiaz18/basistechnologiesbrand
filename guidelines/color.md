@@ -1,62 +1,71 @@
 # Color
 
-Source: `archive/04-color.pdf` and `imagery/color-roles-and-gradients-sheet.jpg`. Machine-readable values live in [`tokens/`](../tokens).
+Sources: the Figma file **Basis Website Design System**, which is the source of truth wherever it and the older material differ (Lilia, December 2026), plus `archive/04-color.pdf` and `imagery/color-roles-and-gradients-sheet.jpg` for color roles. Machine-readable values live in [`tokens/`](../tokens). The full palette, with every scale step, neutrals, and status colors, is in [Website Design System](website-design-system.md#color).
+
+These rules apply to everything: web, slides, documents, print, and email.
 
 ## Main colors
 
-| Name | Hex | Role |
-|---|---|---|
-| Basis Blue | `#0158FF` | Text accent color, CTA, object accent color |
-| Ultra Violet | `#C700FF` | Visual highlight, object accent color |
-| Crimson Red | `#E8341B` | Visual highlight, object accent color |
+| Name | Figma name | Hex | Role |
+|---|---|---|---|
+| Basis Blue | Color/Primary/Blue | `#0158FF` | Text accent color, CTA, object accent color |
+| Ultra Violet | Color/Primary/Purple | `#C700FF` | Visual highlight, object accent color |
+| Crimson Red | Color/Primary/Red | `#E8341B` | Visual highlight, object accent color |
 
 ## Supporting colors
 
-| Name | Hex | Role |
-|---|---|---|
-| Light Blue | `#E6EEFF` | Object accent color (selective use) |
-| Grey | `#F0F0F0` | Alternate background color |
-| Dark Anchor | `#292521` | Nav, footer anchor, CTA button |
-| Black | `#000514` | Labeled "Blacker-Black" on the color sheet |
+| Name | Figma name | Hex | Role |
+|---|---|---|---|
+| BlueBlack | Color/Secondary/BlueBlack | `#0A0D10` | Headlines, body text, nav, footer, dark UI |
+| Marigold | Color/Secondary/Marigold | `#FFBF3D` | Supporting accent and the warning color |
+| Light Blue | Color/Blue/50 | `#E6EEFF` | Object accent color (selective use), info background |
+| Lightest grey | Color/Neutral/Lightest | `#EEEEEE` | Alternate background color, dividers, disabled fills |
 
-## Tints
+BlueBlack replaces the older Black `#000514` and Dark Anchor `#292521`, and Lightest grey `#EEEEEE` replaces the older Grey `#F0F0F0`. The old values stay in `tokens/` as aliases that point to the new ones, so existing files keep working, but do not use the old hex codes in new work.
 
-Each main color may be used at 100, 80, 60, 40, and 20 percent. A tint is the color mixed with white at that percentage.
+## Scales and tints
 
-| | 100% | 80% | 60% | 40% | 20% |
+Each color family runs from 50 (lightest) to 900 (darkest) with the brand color at 500: Blue, Red, Purple, BlueBlack, and Marigold. The 100, 200, 300, and 400 steps are the familiar 20, 40, 60, and 80 percent tints.
+
+| | 500 (100%) | 400 (80%) | 300 (60%) | 200 (40%) | 100 (20%) |
 |---|---|---|---|---|---|
 | Basis Blue | `#0158FF` | `#3479FF` | `#679BFF` | `#99BCFF` | `#CCDEFF` |
 | Ultra Violet | `#C700FF` | `#D233FF` | `#DD66FF` | `#E999FF` | `#F4CCFF` |
 | Crimson Red | `#E8341B` | `#ED5D49` | `#F18576` | `#F6AEA4` | `#FAD6D1` |
 
-The tint hex values are calculated, not printed on the color sheet.
+The 50 step and the 600 to 900 shades, plus the eight neutrals and the success, warning, error, and info colors, are listed in [Website Design System](website-design-system.md#color). All of them are approved.
 
 ## How to use the roles
 
 - Basis Blue carries text accents, links, and calls to action.
 - Ultra Violet and Crimson Red are highlights and decorative shapes. Do not use them for body text.
-- Light Blue is a selective accent surface, not a default background. Use Grey for an alternate page background.
-- Dark Anchor anchors navigation and footers.
-- Backgrounds are light: white, or Grey as the alternate. Black and Dark Anchor are never backgrounds. See [Design Direction](design-direction.md).
+- BlueBlack is the text color for headlines and body, and the color for nav and footer elements. It is never a background (see [Design Direction](design-direction.md)).
+- Light Blue is a selective accent surface, not a default background. Use Lightest grey `#EEEEEE` for an alternate page background.
+- Status colors are for status: success, warning, error, and info messages. Each has a Subtle background, a Default icon or dot, and a Strong text color.
 
 ## Gradients
 
-There are three gradients. All are labeled "Shape Fill" on the color sheet. Use the exact stops below and do not invent other pairings.
+There are two gradients, both Figma paint styles. Use the exact stops and do not invent other pairings.
 
-| Name | Stops | CSS |
-|---|---|---|
-| Blue to Violet | `#0158FF` to `#C700FF` | `linear-gradient(90deg, #0158FF, #C700FF)` |
-| Red to Violet | `#E8341B` to `#C700FF` | `linear-gradient(90deg, #E8341B, #C700FF)` |
-| Red to Violet to Black | `#E8341B`, `#C700FF`, `#000514` | `linear-gradient(90deg, #E8341B, #C700FF, #000514)` |
+| Name | Figma style | Stops | CSS |
+|---|---|---|---|
+| Blue to Purple | Gradient/BluePurple | `#0158FF` to `#C700FF` | `linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%)` |
+| Red to Purple | Gradient/RedPurple | `#E8341B` to `#C700FF` | `linear-gradient(90deg, #E8341B, #C700FF)` |
 
 - Gradients are shape fills. Do not use them as a text color.
-- The Logo Usage page shows the Red to Violet gradient running the other way, so direction can change to suit the layout.
-- The sheet gives no angles or stop positions beyond a horizontal run. Equal spacing is assumed.
+- Blue to Purple runs at about 169 degrees (top-left to bottom-right, mostly vertical). Red to Purple runs left to right. Direction can be flipped or rotated to suit the layout.
+- The older Red to Violet to Black gradient is retired because it is not in the Figma file.
 
 ## Buttons
 
-The color sheet shows two "Contact Us" buttons: a dark button with white text and a Basis Blue button with white text. Both have 10pt rounded corners (see [Design Direction](design-direction.md)), a soft shadow, and sentence-case Inter Regular text. Size and shadow are not specified.
+Buttons follow the Figma `Form / Button` component. Full spec in [Website Components](website-components.md#button).
 
-The website has its own button spec and extended palette from Figma. See [Website Design System](website-design-system.md) and [Website Components](website-components.md#button).
+| | Primary | Secondary |
+|---|---|---|
+| Fill | Basis Blue `#0158FF` | White |
+| Label | White, Inter Medium 16 px | Basis Blue, Inter Medium 16 px |
+| Icon | Arrow after the label | Arrow after the label |
 
-Open question: the sheet names Dark Anchor `#292521` for CTA buttons, but the dark button in the mock is closer to `#0A0E11`. Use `#292521` until this is confirmed.
+- Corners 8 px (radius/08), padding 8 px by 16 px, no shadow. Disabled is 40 percent opacity.
+- There is no dark button. Use Primary for the main action and Secondary for the alternative.
+- In slides and print, 8 px is 6pt.

@@ -1,37 +1,39 @@
 ---
 name: "basis-deck"
-description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, light mode with gradient accents, 10pt rounded boxes, faded imagery backgrounds). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
+description: Create PowerPoint decks that follow the 2026 Basis Technologies brand guidelines (Basis Blue, Ultra Violet, Crimson Red, Franklin Gothic, white or black logo, light mode with gradient accents, rounded boxes on the Figma radius scale, faded imagery backgrounds). Use this skill whenever the user asks for a Basis-branded deck, a "Basis deck", a presentation "in Basis brand", "on-brand" slides, or any PowerPoint for Basis Technologies, even if they don't say the word "brand". Also use it when updating or adding slides to an existing Basis-branded presentation.
 ---
 
 # Basis-Branded PowerPoint Decks
 
-Build .pptx decks that follow the 2026 Basis brand guidelines. This skill defines how those rules apply to slides. The rules themselves live in `basis-brand-foundation`, which is the source of truth. Read its `references/brand-reference.md` first, and `references/color-roles-gradients-imagery.md` if the deck uses gradients or imagery. For the mechanics of generating .pptx files (pptxgenjs gotchas, validation, rendering to images), follow the general `pptx` skill.
+Build .pptx decks that follow the Basis brand guidelines and the Figma design system (Figma wins where they differ). This skill defines how those rules apply to slides. The rules themselves live in `basis-brand-foundation`, which is the source of truth. Read its `references/brand-reference.md` first, and `references/color-roles-gradients-imagery.md` if the deck uses gradients or imagery. For the mechanics of generating .pptx files (pptxgenjs gotchas, validation, rendering to images), follow the general `pptx` skill.
 
 This skill bundles no assets. Use the foundation skill's logos, imagery, and scripts so there is one copy of each.
 
-## Palette (2026)
+## Palette
 
 | Name | Hex | Slide role |
 |---|---|---|
 | Basis Blue | `0158FF` | Text accents, key numbers, chart color, object accents |
 | Ultra Violet | `C700FF` | Highlight and object accent. Shapes only, never body text |
 | Crimson Red | `E8341B` | Highlight and object accent. Shapes only, never body text |
+| BlueBlack | `0A0D10` | Headlines, body text, footers. Never a background |
+| Marigold | `FFBF3D` | Supporting accent, sparingly |
 | Light Blue | `E6EEFF` | Selective accent surface |
-| Grey | `F0F0F0` | Alternate background |
-| Dark Anchor | `292521` | Body text, footers. Never a background |
-| Black | `000514` | Headlines. Never a background |
+| Lightest grey | `EEEEEE` | Alternate background, thin rules |
 
-Tints of the three main colors are allowed at 80, 60, 40, and 20 percent (mix with white). Text and labels on a gradient panel are white.
+Black `000514`, Dark Anchor `292521`, and Grey `F0F0F0` are retired. Replace them with BlueBlack and Lightest grey.
 
-Gradients: only Blue to Violet, Red to Violet, and Red to Violet to Black, with the exact stops from the foundation skill. Shape fills only, never on text. pptxgenjs has no gradient fills, so render the gradient as a PNG at the panel's exact size and place it as an image. For a gradient box, give the PNG 10pt rounded corners with a transparent mask (PIL `rounded_rectangle`, radius = 10/72 x dpi, drawn at 4x and downsampled for smooth edges). A panel that bleeds off the slide edge keeps square corners.
+Every step of the Figma 50 to 900 scales is allowed (see the foundation skill's `references/website-design-system.md`). The 400 to 100 steps are the 80 to 20 percent tints. Status colors are only for status, such as a red-amber-green indicator. Text and labels on a gradient panel are white.
+
+Gradients: only Blue to Purple (`0158FF` to `C700FF` at about 169 degrees, stops at 8 and 99 percent) and Red to Purple (`E8341B` to `C700FF`, left to right). Red to Violet to Black is retired. Shape fills only, never on text. pptxgenjs has no gradient fills, so render the gradient as a PNG at the panel's exact size and place it as an image. For a gradient box, give the PNG 18pt rounded corners with a transparent mask (PIL `rounded_rectangle`, radius = 18/72 x dpi, drawn at 4x and downsampled for smooth edges). A panel that bleeds off the slide edge keeps square corners.
 
 Charts: the guidelines are silent on charts. Default to Basis Blue as the primary series color, stay inside the palette and its tints, and say that this is a default.
 
-Decks do not use the website design system from Figma (its 50 to 900 color scales, Marigold, status colors, or 4 to 24 px radius scale). Those are for web UI. A deck about the website may show website screenshots or the component SVGs from the brand repo's `figma/` folder as images.
+A deck about the website may show website screenshots or the component SVGs from the brand repo's `figma/` folder as images.
 
 ## Typography
 
-Decks are editable collateral, so use Franklin Gothic: Medium for headlines and labels, Book for body. Labels are uppercase. In pptxgenjs, set the theme fonts to `Franklin Gothic Medium` (heading) and `Franklin Gothic Book` (body) and let placeholders inherit them.
+Decks are editable collateral, so use Franklin Gothic: Medium for headlines and labels, Book for body, in BlueBlack. The Figma file does not cover Franklin Gothic, so this is unchanged. Labels are uppercase. In pptxgenjs, set the theme fonts to `Franklin Gothic Medium` (heading) and `Franklin Gothic Book` (body) and let placeholders inherit them.
 
 Franklin Gothic ships with Microsoft Office but is not installed in the sandbox, so previews use a substitute with different widths. Leave about 10 percent slack in text boxes and tell the user to open the file in PowerPoint to confirm fit. If the user is on Inter (web or non-editable collateral), use the foundation skill's Inter rules instead.
 
@@ -41,17 +43,17 @@ The guidelines give no type sizes. Working defaults: titles 36pt, body 16 to 20p
 
 These rules come from the Basis brand design team (see `guidelines/design-direction.md` in the brand repo) and override anything older in this skill or in existing decks:
 
-- **Light mode.** Every slide has a white background (Grey `F0F0F0` as an alternate). Never use Black `000514`, Dark Anchor, or any dark color as a slide background.
+- **Light mode.** Every slide has a white background (Lightest grey `EEEEEE` as an alternate). Never use BlueBlack or any dark color as a slide background.
 - **Balance the white with color.** Every slide carries visible brand color: at least one gradient panel or box, plus Basis Blue text accents. Do not ship a slide that is only black text on white.
 - **No hexagon bullets.** Never use hexagons as bullets, list markers, or step markers. Use native round bullets (Basis Blue is fine), Basis Blue numbers such as 01, 02, 03, or uppercase labels.
-- **10pt rounded boxes, used sparingly.** Every box (filled shape, panel, card, callout, button, image frame) has 10pt rounded corners. In pptxgenjs use `pres.shapes.ROUNDED_RECTANGLE` with `rectRadius: 10 / 72` (inches). PowerPoint stores the radius relative to the shape's shorter side, so set it at the final size and check it again after resizing. Panels that bleed off the slide edge are backgrounds, not boxes, and keep square edges. Never stack boxes on boxes or put the whole slide on cards.
+- **Rounded boxes on the Figma scale, used sparingly.** Cards, panels, callouts, and image frames have 18pt corners (radius/24). Buttons, chips, and small boxes have 6pt corners (radius/08). A box nested inside another steps down one size: 18, 12, 6, 3pt. In pptxgenjs use `pres.shapes.ROUNDED_RECTANGLE` with `rectRadius: 18 / 72` (inches) for a card. PowerPoint stores the radius relative to the shape's shorter side, so set it at the final size and check it again after resizing. Panels that bleed off the slide edge are backgrounds, not boxes, and keep square edges. Never stack boxes on boxes or put the whole slide on cards.
 - **Faded imagery background.** Imagery appears only as one image fading in from a single corner of the white background (see Imagery below).
 
 ## Slide anatomy
 
 Use `LAYOUT_WIDE` (13.33 x 7.5 in) and a structured deck: a theme, one layout per frame (title, content, content with gradient panel), title placeholders, sections, and footer elements on the layout rather than on each slide.
 
-- **All slides:** white background with a faded imagery corner as the layout background. Headlines Black `000514`, body Dark Anchor `292521`, labels Basis Blue. Color comes from gradient panels and Basis Blue accents, not from dark backgrounds.
+- **All slides:** white background with a faded imagery corner as the layout background. Headlines and body BlueBlack `0A0D10`, labels Basis Blue. Color comes from gradient panels and Basis Blue accents, not from dark backgrounds.
 - **Gradient panels:** a full-height gradient panel on one side of the slide (square edges where it bleeds off the slide), or one rounded gradient box inside the content area. Text on it is white. A panel is a layout object, placed above the background image.
 - **Footer:** page number bottom-left (x 0.7, y 7.0, 10pt). Wordmark bottom-right at about 1.1 in wide (never under the 0.78 in minimum): black on white, white when it sits on a gradient panel.
 - **Title slide:** logo may be larger. Keep any uppercase kicker well away from the logo, because the guidelines show capital-letter text paired with the logo as wrong. Text sits on white or on a gradient panel, never over imagery.
@@ -72,14 +74,14 @@ Imagery is a faded corner on the white background, never a full-bleed photo and 
 
 ## Signature patterns
 
-Set text directly on the white background and build hierarchy with uppercase labels, size, and Basis Blue accents. Give every slide one gradient panel or one rounded gradient box so the color balances the white, and keep boxes to that one point of emphasis. Every box has 10pt rounded corners.
+Set text directly on the white background and build hierarchy with uppercase labels, size, and Basis Blue accents. Give every slide one gradient panel or one rounded gradient box so the color balances the white, and keep boxes to that one point of emphasis. Boxes use the Figma radius scale (18pt for a card or panel).
 
-- **Title:** headline in Black on white, one supporting line, small uppercase kicker in Basis Blue, a full-height gradient panel on one side, and the faded imagery corner.
-- **Split with gradient panel:** content on white on the left; a full-height Blue to Violet panel on the right holding stats or a key message in white, with thin white rules between rows.
+- **Title:** headline in BlueBlack on white, one supporting line, small uppercase kicker in Basis Blue, a full-height gradient panel on one side, and the faded imagery corner.
+- **Split with gradient panel:** content on white on the left; a full-height Blue to Purple panel on the right holding stats or a key message in white, with thin white rules between rows.
 - **Stat columns:** 3 to 4 open columns, each with an uppercase label, a large number, and a one-line description, set on white or inside a gradient panel.
 - **Chart plus stats:** hero numbers on the left, a native chart on the right in Basis Blue.
 - **Numbered grid:** large Basis Blue numbers (01, 02, 03) with an uppercase label and plain text, no row backgrounds.
-- **Quote or callout box:** one rounded (10pt) Red to Violet or Blue to Violet box with white text, for a testimonial or one key point.
+- **Quote or callout box:** one rounded (18pt) Red to Purple or Blue to Purple box with white text, for a testimonial or one key point.
 
 ## Build workflow
 
@@ -93,19 +95,19 @@ For copy, use `basis-brand-voice` (Business Brand voice for product and customer
 
 ## Brand QA checklist
 
-- [ ] Only 2026 palette colors and their tints, with no colors from earlier palettes
+- [ ] Only palette colors and Figma scale steps, with no retired colors (`000514`, `292521`, `F0F0F0`)
 - [ ] Violet and Red used as shape accents, never as body text
-- [ ] Gradients use only the three approved recipes, as shape fills
+- [ ] Gradients use only Blue to Purple and Red to Purple, as shape fills
 - [ ] Franklin Gothic Medium and Book throughout
 - [ ] Wordmark bottom-right on every content slide, black on white and white on a gradient panel, at least 0.78 in wide
 - [ ] No capital-letter text next to the logo
 - [ ] Page number bottom-left on every content slide
-- [ ] Every slide has a white or Grey background, with no Black or dark backgrounds
+- [ ] Every slide has a white or Lightest grey background, with no dark backgrounds
 - [ ] Every slide carries a gradient panel or box and Basis Blue accents to balance the white
 - [ ] Imagery appears only as a faded corner (standard settings), with no headline, logo, or key number on its strongest part
 - [ ] No boxes stacked on boxes, and no slide built entirely on cards
 - [ ] No hexagons used as bullets, markers, or decorative shapes
-- [ ] Every box has 10pt rounded corners (edge-bleed panels excepted)
+- [ ] Every box has corners from the Figma scale: 18pt cards and panels, 6pt buttons, one step down when nested (edge-bleed panels excepted)
 - [ ] Charts use Basis Blue as the primary color
 - [ ] Every statistic has a source on the slide
 - [ ] Gaps flagged to the user: type sizes, layout, chart styling, imagery rights

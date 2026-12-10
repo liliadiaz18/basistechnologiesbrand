@@ -2,7 +2,9 @@
 
 Contents: Color, Typography, Logo, B-Hex, Voice, Mission and Vision, Founding Principles, Gaps
 
-For color roles, gradients, buttons, and imagery, see `color-roles-gradients-imagery.md`.
+For color roles, gradients, buttons, and imagery, see `color-roles-gradients-imagery.md`. For the full Figma design system (every scale step, type scale, spacing, radii, grid, shadows, components), see `website-design-system.md`.
+
+The Figma file "Basis Website Design System" is the source of truth. Where it differs from the 2026 guideline PDFs, Figma wins for all materials (Lilia, December 2026). This file already reflects that.
 
 ## Color
 
@@ -14,16 +16,18 @@ Main colors
 | Ultra Violet | `#C700FF` |
 | Crimson Red | `#E8341B` |
 
-Each main color has tints at 100, 80, 60, 40, and 20 percent. Calculate a tint by mixing the color with white at that percentage.
+Each main color has a 50 to 900 scale, with the brand color at 500. Steps 400, 300, 200, and 100 are the 80, 60, 40, and 20 percent tints. All steps are in `website-design-system.md`.
 
 Supporting colors
 
 | Name | Hex |
 |---|---|
-| Light Blue | `#E6EEFF` |
-| Grey | `#F0F0F0` |
-| Dark Anchor | `#292521` |
-| Black | `#000514` |
+| BlueBlack | `#0A0D10` (headlines, body text, nav, footer; never a background) |
+| Marigold | `#FFBF3D` (supporting accent, warning) |
+| Light Blue | `#E6EEFF` (Blue/50) |
+| Lightest grey | `#EEEEEE` (alternate background) |
+
+Also approved: the neutrals (`#FFFFFF`, `#EEEEEE`, `#CCCCCC`, `#AAAAAA`, `#666666`, `#444444`, `#222222`, `#000000`) and the success, warning, error, and info colors. Retired: Black `#000514`, Dark Anchor `#292521`, and Grey `#F0F0F0`. Replace them with BlueBlack and Lightest grey.
 
 CSS tokens:
 
@@ -33,9 +37,9 @@ CSS tokens:
   --ultra-violet: #C700FF;
   --crimson-red: #E8341B;
   --light-blue: #E6EEFF;
-  --grey: #F0F0F0;
-  --dark-anchor: #292521;
-  --black: #000514;
+  --grey: #EEEEEE;
+  --blueblack: #0A0D10;
+  --marigold: #FFBF3D;
 }
 ```
 
@@ -45,22 +49,25 @@ Two families, chosen by where the work will live.
 
 | Situation | Family | Headline | Label | Body |
 |---|---|---|---|---|
-| Website and marketing collateral | Inter | Semibold | Semibold, uppercase | Regular |
+| Website and marketing collateral | Inter (H1 in Inter Tight) | Semi Bold Display to H3, Medium H4 to H6 | Tagline: Semi Bold, uppercase, 10% letter spacing | Regular |
 | Editable collateral (Word, PowerPoint, files others will edit) | Franklin Gothic | Medium | Medium, uppercase | Book |
 
 - Inter files are bundled in `assets/fonts/` (Inter 24pt Regular and SemiBold). The guidelines point to the free Google Fonts download for Inter.
 - Franklin Gothic is not bundled. It is expected to be installed on the user's machine (it ships with Microsoft Office). If it is missing, tell the user instead of swapping in another font silently.
 - Sample headline from the guidelines: "Bold. Robust. Declarative."
-- The guidelines give no type sizes, line heights, or letter spacing. Pick sensible values and say so.
+- For Inter work, use the Figma type scale in `website-design-system.md` (Display 96, H1 64, H2 48, H3 40, H4 32, H5 24, H6 20, body 20/18/16/14/12 px). Headings are sentence case. For slides and documents, sizes are not specified: pick sensible values and say so.
+- Inter Tight and the extra Inter weights are free on Google Fonts but not bundled.
 
 HTML/CSS pattern for Inter:
 
 ```css
 @font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/Inter_24pt-Regular.ttf"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/Inter_24pt-SemiBold.ttf"); }
-h1, h2, h3 { font-weight: 600; }
+h1 { font-family: "Inter Tight", "Inter", sans-serif; font-weight: 600; }
+h2, h3 { font-weight: 600; }
+h4, h5, h6 { font-weight: 500; }
 body { font-weight: 400; }
-.label { font-weight: 600; text-transform: uppercase; }
+.label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
 ```
 
 ## Logo (wordmark)
@@ -138,4 +145,4 @@ These are condensed summaries for quick use. For exact wording in published mate
 
 ## Gaps
 
-The guidelines are silent on gradient angles and positions, photography of people, layout and grid, type sizes, color proportions and pairings, contrast, icons, charts, co-branding, taglines, and legal use of the registered mark. Do not invent rules. State the gap and recommend confirming with Lilia (Brand Design).
+Gradient angles, web type sizes, spacing, radii, and web grids are now set by the Figma file (`website-design-system.md`). The guidelines are still silent on photography of people, slide and print grids, slide type sizes, color proportions and pairings, contrast, icons, charts, co-branding, taglines, and legal use of the registered mark. Do not invent rules. State the gap and recommend confirming with Lilia (Brand Design).

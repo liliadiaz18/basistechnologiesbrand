@@ -7,7 +7,7 @@
     "nodeId": "9:4756",
     "readOn": "2026-12-10"
   },
-  "scope": "Website and digital product UI. Print, slides, and documents follow tokens.json and guidelines/design-direction.md.",
+  "scope": "Source of truth for the whole brand. Figma wins where it differs from older guidelines (Lilia, December 2026). For slides and print, convert px at 0.75 pt per px.",
   "color": {
     "primary": {
       "blue": "#0158FF",

@@ -1,12 +1,12 @@
 # Design Direction (December 2026)
 
-Source: Basis Brand Design. These rules came after the 2026 guideline PDFs and apply to all materials: slides, documents, web pages, emails, social, print, and anything Claude builds. Where an older example or habit conflicts with them, these win.
+Source: Basis Brand Design. Where these rules and the Figma file **Basis Website Design System** differ, Figma wins (Lilia, December 2026), and this page has been updated to match. These rules came after the 2026 guideline PDFs and apply to all materials: slides, documents, web pages, emails, social, print, and anything Claude builds. Where an older example or habit conflicts with them, these win.
 
 ## 1. Light mode
 
-- Backgrounds are white `#FFFFFF`. Grey `#F0F0F0` is the alternate.
-- Do not use Black `#000514`, Dark Anchor `#292521`, or any other dark color as a page, slide, or section background.
-- Black stays the headline color. Dark Anchor stays the body text color.
+- Backgrounds are white `#FFFFFF`. Lightest grey `#EEEEEE` is the alternate.
+- Do not use BlueBlack `#0A0D10` or any other dark color as a page, slide, or section background.
+- BlueBlack is the headline and body text color.
 
 ## 2. Balance the white with color
 
@@ -20,13 +20,25 @@ Source: Basis Brand Design. These rules came after the 2026 guideline PDFs and a
 - Use standard round bullets (Basis Blue is fine), numbers such as 01, 02, 03 in Basis Blue, or uppercase labels.
 - The [B-Hex logo](logo.md) rules are unchanged, and hexagons inside the [imagery](imagery.md) are fine.
 
-## 4. Boxes have 10pt rounded corners
+## 4. Rounded boxes on the Figma radius scale
 
-- Every box has a 10pt corner radius: filled shapes, panels, cards, callouts, buttons, and image frames.
-- 10pt is about 0.139 in, 3.5 mm, or 13 px at 96 ppi. In CSS use `border-radius: 10pt` or the `--radius-box` token.
+Corners follow the Figma radius scale. Source: [Website Design System](website-design-system.md#corner-radius).
+
+| Token | px (web) | pt (slides, print) | Use |
+|---|---|---|---|
+| radius/24 | 24 px | 18pt | Outer containers: cards, panels, callouts, image frames |
+| radius/16 | 16 px | 12pt | A container nested inside a radius/24 box |
+| radius/08 | 8 px | 6pt | Buttons, inputs, chips, small boxes, and anything nested one level deeper |
+| radius/04 | 4 px | 3pt | Checkboxes, menu options, the innermost element |
+
+- Every box has rounded corners from this scale. A standalone card, panel, or callout uses radius/24. A button uses radius/08.
+- **Nesting:** each container inside another steps down one size: 24, then 16, then 08, then 04.
+- The pt values assume 96 px to the inch, the same as a 13.33 in wide slide drawn at 1280 px. In CSS use the `--web-radius-*` tokens.
 - Panels that bleed off the edge of the page or slide are backgrounds, not boxes, so they keep square edges.
 - PowerPoint stores the radius relative to the shape's size. Set it once the shape is at its final size, and check it again after resizing.
 - Keep boxes to a minimum. Do not stack boxes on boxes or put the whole layout on cards. Most text sits directly on the white background.
+
+This replaces the earlier rule of 10pt on every box.
 
 ## 5. Imagery as a faded background
 

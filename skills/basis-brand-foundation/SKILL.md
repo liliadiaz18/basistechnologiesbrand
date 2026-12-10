@@ -1,11 +1,11 @@
 ---
 name: "basis-brand-foundation"
-description: Basis Technologies brand rules and approved assets, including gradients, color roles, buttons, imagery direction, and the website design system from Figma (color scales, type scale, spacing, radii, grid, shadows, and form components). Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts, website pages, web forms, and UI components. Covers the color palette and hex codes, Inter and Franklin Gothic typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
+description: Basis Technologies brand rules and approved assets, built on the Figma design system: color scales, gradients, color roles, type scale, spacing, corner radii, grid, shadows, buttons and form components, and imagery direction. Use this skill whenever someone is making, editing, or asking about anything that should look or sound like Basis, including slides, docs, web pages, emails, social posts, flyers, event materials, or HTML/React artifacts, website pages, web forms, and UI components. Covers the color palette and hex codes, Inter and Franklin Gothic typography, logo and B-Hex usage rules (white vs black, minimum size, clear space, what not to do), Basis voice, mission, vision, and the 11 Founding Principles. Also use it when the user asks for the Basis logo, a logo in white or black, brand colors, brand fonts, "is this on brand", or "what font/color should I use", even if they never say "brand guidelines".
 ---
 
 # Basis Brand Foundation
 
-This skill is the source of truth for the 2026 Basis Brand Guidelines. Everything here comes from the guideline files in the brand repo. Use only the assets bundled in this skill. Do not substitute outside logos, fonts, colors, or imagery.
+This skill is the source of truth for the Basis brand. Everything here comes from the guideline files in the brand repo and the Figma file "Basis Website Design System". Where Figma differs from the 2026 guideline PDFs, Figma wins for all materials (Lilia, December 2026), and this skill already reflects that. Use only the assets bundled in this skill. Do not substitute outside logos, fonts, colors, or imagery.
 
 ## How to use this skill
 
@@ -19,12 +19,13 @@ This skill is the source of truth for the 2026 Basis Brand Guidelines. Everythin
 
 ## The rules that matter most
 
-- **Colors:** Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`. Supporting: Light Blue `#E6EEFF`, Grey `#F0F0F0`, Dark Anchor `#292521`, Black `#000514`. Tints of the main colors are allowed at 80, 60, 40, and 20 percent.
-- **Fonts:** Inter (Regular body, Semibold headlines and labels) for web and marketing collateral. Franklin Gothic (Book body, Medium headlines and labels) for editable collateral such as Word and PowerPoint files others will edit.
+- **Colors:** Basis Blue `#0158FF`, Ultra Violet `#C700FF`, Crimson Red `#E8341B`, each with a 50 to 900 scale (the 100 to 400 steps are the 20 to 80 percent tints). Supporting: BlueBlack `#0A0D10` (all text), Marigold `#FFBF3D`, Light Blue `#E6EEFF`, Lightest grey `#EEEEEE`. Neutrals and status colors are also approved. Black `#000514`, Dark Anchor `#292521`, and Grey `#F0F0F0` are retired.
+- **Fonts:** Inter for web and marketing collateral, on the Figma type scale: H1 in Inter Tight SemiBold, Display to H3 Semi Bold, H4 to H6 Medium, body Regular, uppercase Semi Bold tagline with 10% letter spacing. Headings in sentence case. Franklin Gothic (Book body, Medium headlines and labels) for editable collateral such as Word and PowerPoint files others will edit.
 - **Logo:** All white over dark backgrounds or photos. All black over light backgrounds or photos. Never recolor, skew, stretch, or pair it with capital-letter text such as a tagline.
 - **B-Hex:** Sparingly, as an alternate to the full logo. Black on light, white on dark. Never recolored, never modified, never next to the full Basis logo.
-- **Roles:** Blue for text accents and CTAs. Violet and Red as highlights and object accents. Grey for alternate backgrounds. Dark Anchor for nav and footer. Light Blue selectively.
-- **Gradients:** Only three, all shape fills: Blue to Violet, Red to Violet, Red to Violet to Black, using the exact palette stops. Never on text.
+- **Roles:** Blue for text accents and CTAs. Violet and Red as highlights and object accents. Lightest grey for alternate backgrounds. BlueBlack for text, nav, and footer. Light Blue selectively. Status colors only for status.
+- **Gradients:** Only two, both shape fills: Blue to Purple (`linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%)`) and Red to Purple (`linear-gradient(90deg, #E8341B, #C700FF)`). Never on text. Red to Violet to Black is retired.
+- **Buttons:** Primary is Basis Blue with a white Inter Medium label and an arrow. Secondary is white with a Basis Blue label. 8 px corners (6pt in slides), 8 by 16 px padding, no shadow. No dark button.
 - **Imagery:** Abstract 3D glass and light, blue-dominant with coral or pink contrast. Hexagons may appear inside the imagery, but never as bullets or list markers. Four reference images are in `assets/imagery/`. Confirm rights before external use.
 - **Voice:** Two voices. Employee Brand for HR, culture, and recruiting. Business Brand for everything about the product, customers, news, and PR.
 
@@ -32,17 +33,17 @@ This skill is the source of truth for the 2026 Basis Brand Guidelines. Everythin
 
 The Basis brand design team set these rules after the guidelines were published. They apply to all materials (slides, docs, web pages, emails, social, print, and HTML or React artifacts) and override any older habit or example that conflicts with them.
 
-1. **Light mode.** Backgrounds are white `#FFFFFF`, with Grey `#F0F0F0` as the alternate. Do not use Black `#000514`, Dark Anchor `#292521`, or any other dark color as a page, slide, or section background. Black stays in use for headline text, and Dark Anchor for body text.
+1. **Light mode.** Backgrounds are white `#FFFFFF`, with Lightest grey `#EEEEEE` as the alternate. Do not use BlueBlack `#0A0D10` or any other dark color as a page, slide, or section background. BlueBlack is the text color.
 2. **Balance the white with color.** Every page or slide should carry visible brand color, not only black text on white. Use the approved gradients as shape fills (a panel, a callout, a card, a hero block) and Basis Blue for text accents, so the gradients and color balance the white. Text on a gradient is white, and the logo over a gradient is the white version.
 3. **No hexagon bullets.** Never use hexagons as bullets, list markers, or step markers. Use standard round bullets (Basis Blue is fine), numbers such as 01, 02, 03 in Basis Blue, or plain uppercase labels. The B-Hex logo rules are unchanged.
-4. **Rounded boxes, used sparingly.** Every box has 10pt rounded corners: filled shapes, panels, cards, callouts, buttons, and image frames (10pt is about 0.139 inch, 3.5 mm, or 13 px at 96 ppi, and `border-radius: 10pt` in CSS). Panels that bleed off the edge of the page or slide are backgrounds, not boxes, and keep square edges. In PowerPoint the corner radius scales with the shape's size, so set it after the shape has its final size and check it again after resizing. Keep boxes to a minimum: never stack boxes on boxes or put a whole layout on cards.
+4. **Rounded boxes, used sparingly.** Every box has rounded corners from the Figma scale: radius/24 (24 px, 18pt) for cards, panels, callouts, and image frames; radius/08 (8 px, 6pt) for buttons, inputs, and small boxes. A container nested inside another steps down one size: 24, 16, 08, 04 px (18, 12, 6, 3pt). In CSS use `--radius-24` and friends. Panels that bleed off the edge of the page or slide are backgrounds, not boxes, and keep square edges. In PowerPoint the corner radius scales with the shape's size, so set it after the shape has its final size and check it again after resizing. Keep boxes to a minimum: never stack boxes on boxes or put a whole layout on cards.
 5. **Imagery as a faded background.** Use imagery only as one image fading in from a single corner of a white page: `soft-gradient-blur` or `glass-ribbons`, 45 percent opacity at the corner, smoothly faded to pure white by 42 percent of the width, bottom-left by default (pick the corner with the least text). Make it with `scripts/faded_background.py` (below). Do not put full-strength imagery behind a whole page, or text directly on unfaded imagery.
 
 ## Website design system (from Figma)
 
-The website and digital product UI follow the Figma file "Basis Website Design System". Full rules and component specs are in `references/website-design-system.md`. Figma is the source of truth for these values.
+The Figma file "Basis Website Design System" is the source of truth for the whole brand. Full rules and component specs are in `references/website-design-system.md`.
 
-**When it applies:** websites, landing pages, web forms, and HTML or React UI. Slides, documents, print, and emails that are not web UI keep the rules above (10pt boxes, the seven-color palette, Franklin Gothic for editable files).
+**When it applies:** everywhere. The px values are built for screens. For slides and print, convert at 0.75 pt per px. Franklin Gothic for editable files is unchanged because Figma does not cover it.
 
 **Key values:**
 - **Color:** the three brand colors at 500 in full 50 to 900 scales (Blue, Red, Purple, BlueBlack, Marigold). BlueBlack `#0A0D10` is the dark text and UI color. Neutrals from White to Darkest. Status colors: Success `#12A150`, Warning `#FFBF3D`, Error `#E8341B`, Info `#0158FF`, each with Subtle and Strong versions. Gradients: BluePurple and RedPurple only.
@@ -53,7 +54,7 @@ The website and digital product UI follow the Figma file "Basis Website Design S
 - **Shadows:** xxsmall to xxlarge, plus Fan Cards for fanned card stacks.
 - **Components:** text, password, and search inputs, textarea, select, checkbox, radio, toggle, button (Primary blue, Secondary white), and link. Inputs are 48 px tall with an 8 px radius, a `#AAAAAA` border, a BlueBlack border on hover, a 2 px Basis Blue border on focus, and a Red border with a red message on error.
 
-Use the `--web-*` variables in `assets/tokens/website.css` instead of typing values. Do not invent components that are not in the reference. Say so and suggest asking Lilia (Brand Design). Where Figma and the brand guidelines differ (radius, dark color, Marigold, button style, Inter Tight), follow Figma for web UI and say which rule you used. The differences are listed at the end of Part 1 of the reference.
+Use the `--web-*` variables in `assets/tokens/website.css` instead of typing values. Do not invent components that are not in the reference. Say so and suggest asking Lilia (Brand Design). Where Figma and older material differ, Figma wins. The changes are listed at the end of Part 1 of the reference.
 
 ## Logo assets and the logo script
 
@@ -103,10 +104,10 @@ It reports whether the black logo, the white logo, or neither is readable there,
 
 Do not invent rules for these. Use sensible defaults, say that the guideline is silent, and suggest the user check with Lilia (Brand Design):
 
-- Gradient angles and stop positions beyond the three supplied recipes
+- Gradient angles beyond the two Figma recipes
 - Photography of people, illustration style, and the usage rights of the imagery
-- Button size and shadow values outside web UI (the corner radius is 10pt, see Design team direction). Web buttons are specified in `references/website-design-system.md`.
-- Grid, layout, margins, and type sizes outside web UI. The website has all of these in `references/website-design-system.md`.
+- Grids and type sizes for slides and print (the web values are in `references/website-design-system.md`)
+- Components that are not in the Figma file yet, such as navigation, cards, and modals
 - Color proportions and approved color pairings
 - Contrast and accessibility thresholds
 - Icon style, charts, and data visualization

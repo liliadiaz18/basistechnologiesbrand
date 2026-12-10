@@ -7,12 +7,11 @@ It cannot read colors or fonts from a flattened image or PDF. For those, review 
 Reports:
   - every hex color found, labeled as palette, tint, white, or OFF-PALETTE (with the nearest palette color)
   - every font family found, labeled as approved or NOT APPROVED
-  - gradients found, so a person can compare them with the three approved recipes
+  - gradients found, so a person can compare them with the two approved recipes
 
 Usage:
   python audit_file.py deck.pptx
   python audit_file.py page.html
-  python audit_file.py page.html --web   # website UI: also accept the Figma website palette
 """
 import re
 import sys
@@ -24,12 +23,14 @@ PALETTE = {
     "Basis Blue": "0158FF",
     "Ultra Violet": "C700FF",
     "Crimson Red": "E8341B",
+    "BlueBlack": "0A0D10",
+    "Marigold": "FFBF3D",
     "Light Blue": "E6EEFF",
-    "Grey": "F0F0F0",
-    "Dark Anchor": "292521",
-    "Black": "000514",
+    "Lightest grey": "EEEEEE",
 }
-# Website design system palette (Figma "Basis Website Design System"). Used only with --web.
+# Retired colors: flagged as tidy-ups to the replacement.
+RETIRED = {"000514": "BlueBlack #0A0D10", "292521": "BlueBlack #0A0D10", "F0F0F0": "Lightest grey #EEEEEE"}
+# Full Figma palette (Figma "Basis Website Design System"). Always accepted.
 _SCALES = {
     "Blue": ["E6EEFF", "CCDEFF", "99BCFF", "679BFF", "3479FF", "0158FF", "0146CC", "013599", "002366", "001233"],
     "Red": ["FDEBE8", "FAD6D1", "F6AEA4", "F18576", "ED5D49", "E8341B", "BA2A16", "8B1F10", "5D150B", "2E0A05"],
@@ -43,15 +44,14 @@ WEB_PALETTE.update({
     "Neutral/Dark": "444444", "Neutral/Darker": "222222", "Neutral/Darkest": "000000",
     "Status/Success/Subtle": "E8F7EF", "Status/Success/Default": "12A150", "Status/Success/Strong": "0B6B36",
 })
-WEB = False
+WEB = True  # kept for compatibility; the Figma palette is always accepted now
 MAIN = ["Basis Blue", "Ultra Violet", "Crimson Red"]
 TINTS = [0.8, 0.6, 0.4, 0.2]
 APPROVED_FONT_PREFIXES = ("inter", "franklin gothic", "libre franklin")
 GENERIC_FONTS = {"sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "inherit", "initial", "cursive", "fantasy", "-apple-system", "blinkmacsystemfont", "+mn-lt", "+mj-lt", "+mn-ea", "+mj-ea", "+mn-cs", "+mj-cs", "symbol"}
 APPROVED_GRADIENTS = [
-    ("Blue to Violet", ["0158FF", "C700FF"]),
-    ("Red to Violet", ["E8341B", "C700FF"]),
-    ("Red to Violet to Black", ["E8341B", "C700FF", "000514"]),
+    ("Blue to Purple", ["0158FF", "C700FF"]),
+    ("Red to Purple", ["E8341B", "C700FF"]),
 ]
 
 
@@ -79,6 +79,8 @@ def classify(h):
     for name, hexv in PALETTE.items():
         if h == hexv:
             return f"palette: {name}", None
+    if h in RETIRED:
+        return "NEAR-MISS", f"retired color, swap to {RETIRED[h]}"
     for name in MAIN:
         for p in TINTS:
             if dist(c, mix_white(PALETTE[name], p)) <= 3:
@@ -86,7 +88,7 @@ def classify(h):
     if WEB:
         for name, hexv in WEB_PALETTE.items():
             if h == hexv:
-                return f"website palette: {name}", None
+                return f"palette: {name}", None
     best = min(PALETTE.items(), key=lambda kv: dist(c, rgb(kv[1])))
     d = dist(c, rgb(best[1]))
     if d <= 25:
@@ -190,7 +192,7 @@ def find_gradients(text):
 def main():
     global WEB
     args = [a for a in sys.argv[1:] if a != "--web"]
-    WEB = "--web" in sys.argv[1:]
+    WEB = True
     if len(args) != 1:
         sys.exit(__doc__)
     path = Path(args[0])
@@ -241,7 +243,7 @@ def main():
         match = next((n for n, s in APPROVED_GRADIENTS if [x.upper() for x in stops] == s or [x.upper() for x in stops] == s[::-1]), None)
         desc = " -> ".join("#" + s for s in stops) or "no hex stops found"
         if stops == ["THEME"]:
-            print("  gradient uses theme colors, not hex values. Check it by eye against the three approved recipes.")
+            print("  gradient uses theme colors, not hex values. Check it by eye against the two approved recipes.")
             continue
         if match:
             print(f"  {desc}  matches approved: {match}")
@@ -252,7 +254,7 @@ def main():
         print("  none found")
 
     print(f"\nSummary: {off} off-palette color(s), {near} near-miss color(s), {bad_fonts} unapproved font(s), {bad_grad} unapproved gradient(s).")
-    print("Near-miss means within a small distance of a palette color. Pure black #000000 is a near-miss of Black #000514 and is common in Office defaults, so treat it as low priority.")
+    print("Near-miss means within a small distance of a palette color. Retired colors (#000514, #292521, #F0F0F0) show as near-misses: swap them for the replacement shown.")
     print("Not checked here: logo color and size, clear space, voice, imagery. Check those by eye.")
 
 
