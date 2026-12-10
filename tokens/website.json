@@ -1,0 +1,286 @@
+{
+  "$description": "Basis website design system tokens, read from the Figma file 'Basis Website Design System' (page: Styles & Components). Names follow the Figma variable and style names. Source of truth: Figma. Rules: guidelines/website-design-system.md",
+  "source": {
+    "figmaFile": "Basis Website Design System",
+    "fileKey": "5XPddVzqFYLvzwF4MfwTfR",
+    "page": "Styles & Components",
+    "nodeId": "9:4756",
+    "readOn": "2026-12-10"
+  },
+  "scope": "Source of truth for the whole brand. Figma wins where it differs from older guidelines (Lilia, December 2026). For slides and print, convert px at 0.75 pt per px.",
+  "color": {
+    "primary": {
+      "blue": "#0158FF",
+      "red": "#E8341B",
+      "purple": "#C700FF"
+    },
+    "secondary": {
+      "blueblack": "#0A0D10",
+      "white": "#FFFFFF",
+      "marigold": "#FFBF3D"
+    },
+    "blue": {
+      "50": "#E6EEFF",
+      "100": "#CCDEFF",
+      "200": "#99BCFF",
+      "300": "#679BFF",
+      "400": "#3479FF",
+      "500": "#0158FF",
+      "600": "#0146CC",
+      "700": "#013599",
+      "800": "#002366",
+      "900": "#001233"
+    },
+    "red": {
+      "50": "#FDEBE8",
+      "100": "#FAD6D1",
+      "200": "#F6AEA4",
+      "300": "#F18576",
+      "400": "#ED5D49",
+      "500": "#E8341B",
+      "600": "#BA2A16",
+      "700": "#8B1F10",
+      "800": "#5D150B",
+      "900": "#2E0A05"
+    },
+    "purple": {
+      "50": "#F9E5FF",
+      "100": "#F4CCFF",
+      "200": "#E999FF",
+      "300": "#DD66FF",
+      "400": "#D233FF",
+      "500": "#C700FF",
+      "600": "#9F00CC",
+      "700": "#770099",
+      "800": "#500066",
+      "900": "#280033"
+    },
+    "blueblack": {
+      "50": "#E7E7E7",
+      "100": "#CECFCF",
+      "200": "#9D9E9F",
+      "300": "#6C6E70",
+      "400": "#3B3D40",
+      "500": "#0A0D10",
+      "600": "#080A0D",
+      "700": "#06080A",
+      "800": "#040506",
+      "900": "#020303"
+    },
+    "marigold": {
+      "50": "#FFF9EC",
+      "100": "#FFF2D8",
+      "200": "#FFE5B1",
+      "300": "#FFD98B",
+      "400": "#FFCC64",
+      "500": "#FFBF3D",
+      "600": "#CC9931",
+      "700": "#997325",
+      "800": "#664C18",
+      "900": "#33260C"
+    },
+    "neutral": {
+      "white": "#FFFFFF",
+      "lightest": "#EEEEEE",
+      "lighter": "#CCCCCC",
+      "light": "#AAAAAA",
+      "medium": "#666666",
+      "dark": "#444444",
+      "darker": "#222222",
+      "darkest": "#000000"
+    },
+    "status": {
+      "success": {
+        "subtle": "#E8F7EF",
+        "default": "#12A150",
+        "strong": "#0B6B36"
+      },
+      "warning": {
+        "subtle": "#FFF9EC",
+        "default": "#FFBF3D",
+        "strong": "#664C18"
+      },
+      "error": {
+        "subtle": "#FDEBE8",
+        "default": "#E8341B",
+        "strong": "#8B1F10"
+      },
+      "info": {
+        "subtle": "#E6EEFF",
+        "default": "#0158FF",
+        "strong": "#013599"
+      }
+    }
+  },
+  "gradient": {
+    "blue-purple": {
+      "figma": "Gradient/BluePurple",
+      "stops": [
+        "#0158FF",
+        "#C700FF"
+      ],
+      "css": "linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%)"
+    },
+    "red-purple": {
+      "figma": "Gradient/RedPurple",
+      "stops": [
+        "#E8341B",
+        "#C700FF"
+      ],
+      "css": "linear-gradient(90deg, #E8341B, #C700FF)"
+    }
+  },
+  "font": {
+    "family": "Inter",
+    "headingH1Family": "Inter Tight",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    }
+  },
+  "text": {
+    "heading": {
+      "display": {
+        "size": 96,
+        "weight": 600,
+        "lineHeight": 1.0,
+        "family": "Inter"
+      },
+      "h1": {
+        "size": 64,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "family": "Inter Tight"
+      },
+      "h2": {
+        "size": 48,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "family": "Inter"
+      },
+      "h3": {
+        "size": 40,
+        "weight": 600,
+        "lineHeight": 1.2,
+        "family": "Inter"
+      },
+      "h4": {
+        "size": 32,
+        "weight": 500,
+        "lineHeight": 1.3,
+        "family": "Inter"
+      },
+      "h5": {
+        "size": 24,
+        "weight": 500,
+        "lineHeight": 1.4,
+        "family": "Inter"
+      },
+      "h6": {
+        "size": 20,
+        "weight": 500,
+        "lineHeight": 1.4,
+        "family": "Inter"
+      },
+      "tagline": {
+        "size": 16,
+        "weight": 600,
+        "lineHeight": 1.5,
+        "letterSpacing": "10%",
+        "textTransform": "uppercase",
+        "family": "Inter"
+      }
+    },
+    "body": {
+      "xl": {
+        "size": 20
+      },
+      "l": {
+        "size": 18
+      },
+      "m": {
+        "size": 16
+      },
+      "s": {
+        "size": 14
+      },
+      "xs": {
+        "size": 12
+      },
+      "$note": "Every body size comes in Light 300, Regular 400, Medium 500, Semi Bold 600, Bold 700, Extra Bold 800, and Link (Regular 400, underlined). Line height 1.5, letter spacing 0."
+    }
+  },
+  "spacing": {
+    "0": 0,
+    "4": 4,
+    "8": 8,
+    "16": 16,
+    "24": 24,
+    "32": 32,
+    "40": 40,
+    "48": 48,
+    "56": 56,
+    "64": 64,
+    "72": 72,
+    "80": 80,
+    "88": 88,
+    "96": 96,
+    "104": 104,
+    "112": 112,
+    "120": 120,
+    "128": 128,
+    "136": 136,
+    "144": 144,
+    "152": 152,
+    "160": 160,
+    "168": 168,
+    "176": 176,
+    "184": 184,
+    "192": 192,
+    "200": 200
+  },
+  "radius": {
+    "04": 4,
+    "08": 8,
+    "16": 16,
+    "24": 24,
+    "$nesting": "Each nested container steps down one size: 24 > 16 > 08 > 04"
+  },
+  "shadow": {
+    "xxsmall": "0 1px 2px 0 rgba(0,0,0,0.05)",
+    "xsmall": "0 1px 2px 0 rgba(0,0,0,0.06), 0 1px 3px 0 rgba(0,0,0,0.10)",
+    "small": "0 2px 4px -2px rgba(0,0,0,0.06), 0 4px 8px -2px rgba(0,0,0,0.10)",
+    "medium": "0 4px 6px -2px rgba(0,0,0,0.03), 0 12px 16px -4px rgba(0,0,0,0.08)",
+    "large": "0 8px 8px -4px rgba(0,0,0,0.03), 0 20px 24px -4px rgba(0,0,0,0.08)",
+    "xlarge": "0 24px 48px -12px rgba(0,0,0,0.18)",
+    "xxlarge": "0 32px 64px -12px rgba(0,0,0,0.14)",
+    "fan-cards": "0 8px 32px -2px rgba(0,18,51,0.20)",
+    "$note": "Figma names the two largest 'Shadow/lxlarge' and 'Shadow/lxxlarge'; the reference sheet calls them xlarge and xxlarge. Fan Cards has a second blue layer (0 -8px 32px -2px rgba(1,88,255,0.16)) that is disabled in Figma, so it is not included."
+  },
+  "grid": {
+    "desktop": {
+      "figma": "12 Column Desktop",
+      "columns": 12,
+      "gutter": 32,
+      "margin": 64,
+      "alignment": "stretch"
+    },
+    "mobile": {
+      "figma": "4 Column Mobile",
+      "columns": 4,
+      "gutter": 20,
+      "margin": 20,
+      "alignment": "stretch"
+    }
+  },
+  "focusRing": {
+    "color": "#CCDEFF",
+    "width": 3,
+    "radius": 8,
+    "$note": "Blue/100, seen on checkbox focus. Text inputs and selects show focus as a 2px Basis Blue border."
+  }
+}

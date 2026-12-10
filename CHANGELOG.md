@@ -2,6 +2,21 @@
 
 ## v2026.2 (unreleased)
 
+- Added the website design system from the Figma file "Basis Website Design System" (Styles & Components page), read-only:
+  - [`guidelines/website-design-system.md`](guidelines/website-design-system.md): color scales, neutrals, status colors, gradients, type scale, spacing, corner radii and nesting, layout grids, shadows, and glass effects.
+  - [`guidelines/website-components.md`](guidelines/website-components.md): specs for text, password, and search inputs, textarea, select, checkbox, radio, toggle, button, and link.
+  - [`tokens/website.json`](tokens/website.json) and [`tokens/website.css`](tokens/website.css) with `--web-*` variables.
+  - [`figma/`](figma): SVG exports of every component set and PNG screenshots of the reference sheets.
+- **Figma is now the source of truth.** Where the Figma file differs from the 2026 guideline PDFs, Figma wins for all materials (Lilia, December 2026):
+  - BlueBlack `#0A0D10` replaces Black `#000514` and Dark Anchor `#292521` for all text, nav, and footer. Lightest grey `#EEEEEE` replaces Grey `#F0F0F0` as the alternate background.
+  - Marigold, the full 50 to 900 scales, the neutrals, and the status colors are approved.
+  - Corners follow the 4, 8, 16, 24 px scale (3, 6, 12, 18pt), stepping down when nested. This replaces 10pt on every box.
+  - Buttons follow the Figma component: Basis Blue Primary or white Secondary, 8 px corners, Inter Medium, no shadow. The dark button is gone.
+  - H1 is Inter Tight. Inter headings use the Figma weights (Semi Bold to H3, Medium H4 to H6).
+  - Two gradients only: Blue to Purple and Red to Purple. Red to Violet to Black is retired.
+  - Added Inter Light, Medium, Bold, and ExtraBold and Inter Tight (six weights) to `fonts/` and the foundation skill's `assets/fonts/`, with OFL licenses. The new Inter files are static 24pt instances made from the Google Fonts variable font, to match the existing Inter files.
+  - Updated `color.md`, `typography.md`, `design-direction.md`, the open questions, `tokens.json`, and `tokens.css` (old token names kept as aliases).
+  - Updated `basis-brand-foundation`, `basis-brand-review`, and `basis-deck`. `audit_file.py` accepts the full Figma palette, flags retired colors as tidy-ups, and approves only the two gradients. `faded_background.py --check-text` now checks BlueBlack text.
 - Added [Design Direction (December 2026)](guidelines/design-direction.md): light mode with no dark backgrounds, brand color and gradients to balance the white, no hexagon bullets, 10pt rounded corners on every box, and boxes used sparingly.
 - Made the faded imagery background the standard: one image (`soft-gradient-blur` or `glass-ribbons`) fading in from a single corner of a white page, at 45 percent opacity at the corner and faded to white by 42 percent of the width.
 - Added `imagery/backgrounds/`, eight ready-made 16:9 faded backgrounds (both images, all four corners) built from the full-size originals.

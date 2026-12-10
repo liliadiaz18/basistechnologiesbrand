@@ -14,7 +14,7 @@ Examples:
   python faded_background.py ribbons.png --size 2550 3300 --out letter-portrait.jpg   # US Letter at 300 ppi
   python faded_background.py blur.png --out bg.jpg --check-text 0.05 0.9 0.2 0.05     # x y w h fractions
 
---check-text reports the contrast of Dark Anchor (#292521) text over the darkest pixels in that box.
+--check-text reports the contrast of BlueBlack (#0A0D10) text over the darkest pixels in that box.
 The 4.5 target is the common WCAG text contrast level. The brand guidelines do not set a
 threshold, so treat it as a practical check.
 """
@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image
 
 CORNERS = {"top-left": (0, 0), "top-right": (1, 0), "bottom-left": (0, 1), "bottom-right": (1, 1)}
-DARK_ANCHOR = (0x29, 0x25, 0x21)
+DARK_ANCHOR = (0x0A, 0x0D, 0x10)  # BlueBlack, the text color
 
 
 def lum(rgb):
@@ -75,7 +75,7 @@ def main():
         darkest = float(np.percentile(lum(box), 10))
         ratio = (darkest + 0.05) / (float(lum(DARK_ANCHOR)) + 0.05)
         verdict = "passes" if ratio >= 4.5 else "too low, move the text or the corner"
-        print(f"Dark Anchor text contrast in box: {ratio:.1f} ({verdict})")
+        print(f"BlueBlack text contrast in box: {ratio:.1f} ({verdict})")
 
 
 if __name__ == "__main__":

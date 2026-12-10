@@ -6,60 +6,57 @@ Source: `imagery/color-roles-and-gradients-sheet.jpg` in the brand repo (also sa
 
 ## Color roles
 
-From the brand's color sheet:
+The Figma file "Basis Website Design System" is the source of truth and wins where it differs from the color sheet (Lilia, December 2026).
 
-| Color | Hex | Role on the sheet |
+| Color | Hex | Role |
 |---|---|---|
 | Basis Blue | `#0158FF` | Text accent color, CTA, object accent color |
 | Ultra Violet | `#C700FF` | Visual highlight, object accent color |
 | Crimson Red | `#E8341B` | Visual highlight, object accent color |
-| Light Blue | `#E6EEFF` | Object accent color (selective use) |
-| Grey | `#F0F0F0` | Alternate background color |
-| Dark Anchor | `#292521` | Nav, footer anchor, CTA button |
-| Black | `#000514` | Labeled "Blacker-Black" |
+| BlueBlack | `#0A0D10` | Headlines, body text, nav, footer, dark UI |
+| Marigold | `#FFBF3D` | Supporting accent, warning color |
+| Light Blue | `#E6EEFF` | Object accent color (selective use), info background |
+| Lightest grey | `#EEEEEE` | Alternate background color, dividers |
 
 Practical reading:
 - Blue carries text accents, links, and calls to action.
 - Violet and Red are highlights and decorative objects. Use them for emphasis shapes, not for body text.
-- Light Blue is for selective accent surfaces, not a default background. Use Grey for an alternate page background.
-- Dark Anchor anchors navigation and footers.
-- The sheet gives no role for Black beyond its name. Use it for headline text. Per the design team's December 2026 direction (light mode), never use Black or any dark color as a background; see `SKILL.md`.
+- Light Blue is for selective accent surfaces, not a default background. Use Lightest grey for an alternate page background.
+- BlueBlack is the text color and anchors navigation and footers. Per the design direction (light mode), never use it or any dark color as a background.
+- Status colors (success, warning, error, info) are only for status messages. Values are in `website-design-system.md`.
+- Retired: Black `#000514`, Dark Anchor `#292521`, Grey `#F0F0F0`. Replace them with BlueBlack and Lightest grey.
 
 ## Gradients
 
-All three are labeled "Shape Fill" on the sheet. They run left to right in the sheet.
+Two gradients, both Figma paint styles. The older Red to Violet to Black gradient is retired because it is not in the Figma file.
 
-| Name | Stops | CSS |
-|---|---|---|
-| Blue to Violet | `#0158FF` to `#C700FF` | `linear-gradient(90deg, #0158FF, #C700FF)` |
-| Red to Violet | `#E8341B` to `#C700FF` | `linear-gradient(90deg, #E8341B, #C700FF)` |
-| Red to Violet to Black | `#E8341B`, `#C700FF`, `#000514` | `linear-gradient(90deg, #E8341B, #C700FF, #000514)` |
+| Name | Figma style | Stops | CSS |
+|---|---|---|---|
+| Blue to Purple | Gradient/BluePurple | `#0158FF` to `#C700FF` | `linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%)` |
+| Red to Purple | Gradient/RedPurple | `#E8341B` to `#C700FF` | `linear-gradient(90deg, #E8341B, #C700FF)` |
 
 CSS tokens:
 
 ```css
 :root {
-  --gradient-blue-violet: linear-gradient(90deg, #0158FF, #C700FF);
-  --gradient-red-violet: linear-gradient(90deg, #E8341B, #C700FF);
-  --gradient-red-violet-black: linear-gradient(90deg, #E8341B, #C700FF, #000514);
+  --gradient-blue-purple: linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%);
+  --gradient-red-purple: linear-gradient(90deg, #E8341B, #C700FF);
 }
 ```
 
 Rules and guidance:
-- Use only these three, with these exact stops. Do not add other colors to a gradient, and do not invent new pairings.
-- They are shape fills. Do not use them as text color. **(inferred from the "Shape Fill" label)**
-- The Logo Usage page shows a violet to red gradient behind a white logo. That is the Red to Violet gradient reversed. Direction can change to suit the layout. **(inferred)**
-- Equal stop spacing is assumed. The sheet does not give positions or angles other than a horizontal run.
-- For PowerPoint, use a linear gradient with the same stops at 0, 50, 100 percent (two-stop gradients at 0 and 100 percent).
+- Use only these two, with these exact stops. Do not add other colors to a gradient, and do not invent new pairings.
+- They are shape fills. Do not use them as text color.
+- Blue to Purple runs at about 169 degrees with stops at 8 and 99 percent. Red to Purple runs left to right. Direction can be flipped or rotated to suit the layout.
+- For PowerPoint, use a linear gradient with the same stops. For Blue to Purple, set the angle to about 79 degrees in PowerPoint terms (near-vertical, top-left to bottom-right) or render the CSS as a PNG.
 
 ## Buttons
 
-The sheet shows two "Contact Us" buttons:
-- **Dark button:** dark fill, white text.
-- **Blue button:** Basis Blue `#0158FF` fill, white text.
-- Both have 10pt rounded corners (design team direction, December 2026), a soft shadow, and sentence-case Inter Regular text. **(size and shadow are not specified)**
-
-Discrepancy to be aware of: the sheet says Dark Anchor `#292521` is used for CTA buttons, but the dark button in the mock measures about `#0A0E11`, which is closer to the logo's charcoal fill. Default to the written palette (`#292521`) and mention the discrepancy if someone asks. Ask Lilia (Brand Design) which is intended before codifying it.
+Buttons follow the Figma `Form / Button` component (details in `website-design-system.md`, Part 2):
+- **Primary:** Basis Blue `#0158FF` fill, white Inter Medium 16 px label, arrow icon after the label.
+- **Secondary:** white fill, Basis Blue Inter Medium 16 px label, arrow icon.
+- Corners 8 px (6pt in slides and print), padding 8 by 16 px, no shadow. Disabled is 40 percent opacity.
+- There is no dark button. The older dark "Contact Us" button and its color question are settled by Figma.
 
 ## Logo over gradients and imagery
 
@@ -113,7 +110,5 @@ How to use:
 
 ## Open questions for Lilia (Brand Design)
 
-- Which dark is the official CTA button color, `#292521` or about `#0A0E11`?
-- Are the three gradients limited to shape fills, and are there angle or stop-position rules?
 - Is the glass and light imagery cleared for external use, or inspiration only?
 - Are there approved overlays or scrims for text over imagery?

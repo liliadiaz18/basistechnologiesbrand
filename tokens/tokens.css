@@ -1,4 +1,4 @@
-/* Basis Technologies 2026 brand tokens. Generated from tokens/tokens.json. */
+/* Basis Technologies brand tokens. Generated from tokens/tokens.json. Full Figma palette and scales: tokens/website.css */
 :root {
   --basis-blue: #0158FF;
   --basis-blue-80: #3479FF;
@@ -16,13 +16,24 @@
   --crimson-red-40: #F6AEA4;
   --crimson-red-20: #FAD6D1;
   --light-blue: #E6EEFF;
-  --grey: #F0F0F0;
-  --dark-anchor: #292521;
-  --black: #000514;
-  --gradient-blue-violet: linear-gradient(90deg, #0158FF, #C700FF);
-  --gradient-red-violet: linear-gradient(90deg, #E8341B, #C700FF);
-  --gradient-red-violet-black: linear-gradient(90deg, #E8341B, #C700FF, #000514);
-  --radius-box: 10pt;
+  --grey: #EEEEEE;
+  --blueblack: #0A0D10;
+  --marigold: #FFBF3D;
+  /* Retired names kept as aliases so older files still work. Use --blueblack in new work. */
+  --dark-anchor: var(--blueblack);
+  --black: var(--blueblack);
+  --gradient-blue-purple: linear-gradient(168.89deg, #0158FF 7.71%, #C700FF 99.26%);
+  --gradient-red-purple: linear-gradient(90deg, #E8341B, #C700FF);
+  /* Retired names kept as aliases. Red to Violet to Black is retired and now maps to Red to Purple. */
+  --gradient-blue-violet: var(--gradient-blue-purple);
+  --gradient-red-violet: var(--gradient-red-purple);
+  --gradient-red-violet-black: var(--gradient-red-purple);
+  --radius-04: 4px;
+  --radius-08: 8px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-box: var(--radius-24); /* retired 10pt rule; a standalone box now uses radius-24 */
   --font-web: "Inter", sans-serif;
+  --font-web-h1: "Inter Tight", "Inter", sans-serif;
   --font-editable: "Franklin Gothic Book", "Franklin Gothic Medium", sans-serif;
 }
